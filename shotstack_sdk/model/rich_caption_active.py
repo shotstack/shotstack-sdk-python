@@ -31,9 +31,12 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    RichCaptionActiveFont
-    RichCaptionActiveShadow
-    RichCaptionActiveStroke
+    from shotstack_sdk.model.rich_caption_active_font import RichCaptionActiveFont
+    from shotstack_sdk.model.rich_text_shadow import RichTextShadow
+    from shotstack_sdk.model.rich_text_stroke import RichTextStroke
+    globals()['RichCaptionActiveFont'] = RichCaptionActiveFont
+    globals()['RichTextShadow'] = RichTextShadow
+    globals()['RichTextStroke'] = RichTextStroke
 
 
 class RichCaptionActive(ModelNormal):
@@ -83,8 +86,8 @@ class RichCaptionActive(ModelNormal):
         lazy_import()
         return {
             'font': (RichCaptionActiveFont,),  # noqa: E501
-            'stroke': (RichCaptionActiveStroke,),  # noqa: E501
-            'shadow': (RichCaptionActiveShadow,),  # noqa: E501
+            'stroke': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'shadow': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -140,8 +143,8 @@ class RichCaptionActive(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             font (RichCaptionActiveFont): [optional]  # noqa: E501
-            stroke (RichCaptionActiveStroke): [optional]  # noqa: E501
-            shadow (RichCaptionActiveShadow): [optional]  # noqa: E501
+            stroke (bool, date, datetime, dict, float, int, list, str, none_type): Stroke properties for the active word. Set to \"none\" to explicitly remove the base stroke on the active word.. [optional]  # noqa: E501
+            shadow (bool, date, datetime, dict, float, int, list, str, none_type): Shadow properties for the active word. Set to \"none\" to explicitly remove the base shadow on the active word.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -224,8 +227,8 @@ class RichCaptionActive(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             font (RichCaptionActiveFont): [optional]  # noqa: E501
-            stroke (RichCaptionActiveStroke): [optional]  # noqa: E501
-            shadow (RichCaptionActiveShadow): [optional]  # noqa: E501
+            stroke (bool, date, datetime, dict, float, int, list, str, none_type): Stroke properties for the active word. Set to \"none\" to explicitly remove the base stroke on the active word.. [optional]  # noqa: E501
+            shadow (bool, date, datetime, dict, float, int, list, str, none_type): Shadow properties for the active word. Set to \"none\" to explicitly remove the base shadow on the active word.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -57,39 +57,39 @@ class Tween(ModelNormal):
 
     allowed_values = {
         ('interpolation',): {
-            '&#39;linear&#39;': 'linear',
-            '&#39;bezier&#39;': 'bezier',
-            '&#39;constant&#39;': 'constant',
+            'LINEAR': "linear",
+            'BEZIER': "bezier",
+            'CONSTANT': "constant",
         },
         ('easing',): {
-            '&#39;ease&#39;': 'ease',
-            '&#39;easeIn&#39;': 'easeIn',
-            '&#39;easeOut&#39;': 'easeOut',
-            '&#39;easeInOut&#39;': 'easeInOut',
-            '&#39;easeInQuad&#39;': 'easeInQuad',
-            '&#39;easeInCubic&#39;': 'easeInCubic',
-            '&#39;easeInQuart&#39;': 'easeInQuart',
-            '&#39;easeInQuint&#39;': 'easeInQuint',
-            '&#39;easeInSine&#39;': 'easeInSine',
-            '&#39;easeInExpo&#39;': 'easeInExpo',
-            '&#39;easeInCirc&#39;': 'easeInCirc',
-            '&#39;easeInBack&#39;': 'easeInBack',
-            '&#39;easeOutQuad&#39;': 'easeOutQuad',
-            '&#39;easeOutCubic&#39;': 'easeOutCubic',
-            '&#39;easeOutQuart&#39;': 'easeOutQuart',
-            '&#39;easeOutQuint&#39;': 'easeOutQuint',
-            '&#39;easeOutSine&#39;': 'easeOutSine',
-            '&#39;easeOutExpo&#39;': 'easeOutExpo',
-            '&#39;easeOutCirc&#39;': 'easeOutCirc',
-            '&#39;easeOutBack&#39;': 'easeOutBack',
-            '&#39;easeInOutQuad&#39;': 'easeInOutQuad',
-            '&#39;easeInOutCubic&#39;': 'easeInOutCubic',
-            '&#39;easeInOutQuart&#39;': 'easeInOutQuart',
-            '&#39;easeInOutQuint&#39;': 'easeInOutQuint',
-            '&#39;easeInOutSine&#39;': 'easeInOutSine',
-            '&#39;easeInOutExpo&#39;': 'easeInOutExpo',
-            '&#39;easeInOutCirc&#39;': 'easeInOutCirc',
-            '&#39;easeInOutBack&#39;': 'easeInOutBack',
+            'EASE': "ease",
+            'EASEIN': "easeIn",
+            'EASEOUT': "easeOut",
+            'EASEINOUT': "easeInOut",
+            'EASEINQUAD': "easeInQuad",
+            'EASEINCUBIC': "easeInCubic",
+            'EASEINQUART': "easeInQuart",
+            'EASEINQUINT': "easeInQuint",
+            'EASEINSINE': "easeInSine",
+            'EASEINEXPO': "easeInExpo",
+            'EASEINCIRC': "easeInCirc",
+            'EASEINBACK': "easeInBack",
+            'EASEOUTQUAD': "easeOutQuad",
+            'EASEOUTCUBIC': "easeOutCubic",
+            'EASEOUTQUART': "easeOutQuart",
+            'EASEOUTQUINT': "easeOutQuint",
+            'EASEOUTSINE': "easeOutSine",
+            'EASEOUTEXPO': "easeOutExpo",
+            'EASEOUTCIRC': "easeOutCirc",
+            'EASEOUTBACK': "easeOutBack",
+            'EASEINOUTQUAD': "easeInOutQuad",
+            'EASEINOUTCUBIC': "easeInOutCubic",
+            'EASEINOUTQUART': "easeInOutQuart",
+            'EASEINOUTQUINT': "easeInOutQuint",
+            'EASEINOUTSINE': "easeInOutSine",
+            'EASEINOUTEXPO': "easeInOutExpo",
+            'EASEINOUTCIRC': "easeInOutCirc",
+            'EASEINOUTBACK': "easeInOutBack",
         },
     }
 
@@ -111,8 +111,8 @@ class Tween(ModelNormal):
                 and the value is attribute type.
         """
         return {
-            'var_from': (object,),  # noqa: E501
-            'to': (object,),  # noqa: E501
+            '_from': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'to': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'start': (float,),  # noqa: E501
             'length': (float,),  # noqa: E501
             'interpolation': (str,),  # noqa: E501
@@ -125,7 +125,7 @@ class Tween(ModelNormal):
 
 
     attribute_map = {
-        'var_from': 'from',  # noqa: E501
+        '_from': 'from',  # noqa: E501
         'to': 'to',  # noqa: E501
         'start': 'start',  # noqa: E501
         'length': 'length',  # noqa: E501
@@ -174,8 +174,8 @@ class Tween(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            var_from (object): The initial property value at the start of the animation.. [optional]  # noqa: E501
-            to (object): The final property value at the end of the animation.. [optional]  # noqa: E501
+            _from (bool, date, datetime, dict, float, int, list, str, none_type): The initial property value at the start of the animation.. [optional]  # noqa: E501
+            to (bool, date, datetime, dict, float, int, list, str, none_type): The final property value at the end of the animation.. [optional]  # noqa: E501
             start (float): The time in seconds when the animation starts, relative to the clip, not the timeline.. [optional]  # noqa: E501
             length (float): The duration of the animation in seconds.. [optional]  # noqa: E501
             interpolation (str): The interpolation method to use for the animation. Available options are: <ul>   <li>`linear` - a linear interpolation between the start and end values.</li>   <li>`bezier` - a bezier curve interpolation between the start and end values.</li>   <li>`constant` - an interpolation where the property instantly jumps from the start to the end value, without any gradual transition.</li> </ul>. [optional]  # noqa: E501
@@ -261,8 +261,8 @@ class Tween(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            var_from (object): The initial property value at the start of the animation.. [optional]  # noqa: E501
-            to (object): The final property value at the end of the animation.. [optional]  # noqa: E501
+            _from (bool, date, datetime, dict, float, int, list, str, none_type): The initial property value at the start of the animation.. [optional]  # noqa: E501
+            to (bool, date, datetime, dict, float, int, list, str, none_type): The final property value at the end of the animation.. [optional]  # noqa: E501
             start (float): The time in seconds when the animation starts, relative to the clip, not the timeline.. [optional]  # noqa: E501
             length (float): The duration of the animation in seconds.. [optional]  # noqa: E501
             interpolation (str): The interpolation method to use for the animation. Available options are: <ul>   <li>`linear` - a linear interpolation between the start and end values.</li>   <li>`bezier` - a bezier curve interpolation between the start and end values.</li>   <li>`constant` - an interpolation where the property instantly jumps from the start to the end value, without any gradual transition.</li> </ul>. [optional]  # noqa: E501

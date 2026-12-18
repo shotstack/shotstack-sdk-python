@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Clip
+    from shotstack_sdk.model.clip import Clip
+    globals()['Clip'] = Clip
 
 
 class Track(ModelNormal):
@@ -83,7 +84,7 @@ class Track(ModelNormal):
         """
         lazy_import()
         return {
-            'clips': (List[Clip],),  # noqa: E501
+            'clips': ([Clip],),  # noqa: E501
         }
 
     @cached_property
@@ -106,7 +107,7 @@ class Track(ModelNormal):
         """Track - a model defined in OpenAPI
 
         Args:
-            clips (List[Clip]): An array of Clips comprising of TitleClip, ImageClip or VideoClip.
+            clips ([Clip]): An array of Clips comprising of TitleClip, ImageClip or VideoClip.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -191,7 +192,7 @@ class Track(ModelNormal):
         """Track - a model defined in OpenAPI
 
         Args:
-            clips (List[Clip]): An array of Clips comprising of TitleClip, ImageClip or VideoClip.
+            clips ([Clip]): An array of Clips comprising of TitleClip, ImageClip or VideoClip.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

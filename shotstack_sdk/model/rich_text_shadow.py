@@ -64,7 +64,7 @@ class RichTextShadow(ModelNormal):
         },
         ('color',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[A-Fa-f0-9]{6}$/'[1:-1],  # noqa: E501
             },
         },
         ('opacity',): {
@@ -152,7 +152,7 @@ class RichTextShadow(ModelNormal):
             offset_x (float): Horizontal offset of the shadow in pixels. Positive values move right, negative left.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             offset_y (float): Vertical offset of the shadow in pixels. Positive values move down, negative up.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             blur (float): The blur radius of the shadow in pixels. Must be 0 or greater.. [optional] if omitted the server will use the default value of 0  # noqa: E501
-            color (str): The shadow color using hexadecimal color notation.. [optional] if omitted the server will use the default value of '#000000'  # noqa: E501
+            color (str): The shadow color using hexadecimal color notation.. [optional] if omitted the server will use the default value of "#000000"  # noqa: E501
             opacity (float): The opacity of the shadow where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 0.5  # noqa: E501
         """
 
@@ -238,7 +238,7 @@ class RichTextShadow(ModelNormal):
             offset_x (float): Horizontal offset of the shadow in pixels. Positive values move right, negative left.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             offset_y (float): Vertical offset of the shadow in pixels. Positive values move down, negative up.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             blur (float): The blur radius of the shadow in pixels. Must be 0 or greater.. [optional] if omitted the server will use the default value of 0  # noqa: E501
-            color (str): The shadow color using hexadecimal color notation.. [optional] if omitted the server will use the default value of '#000000'  # noqa: E501
+            color (str): The shadow color using hexadecimal color notation.. [optional] if omitted the server will use the default value of "#000000"  # noqa: E501
             opacity (float): The opacity of the shadow where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 0.5  # noqa: E501
         """
 

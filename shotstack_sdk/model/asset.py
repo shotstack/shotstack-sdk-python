@@ -31,39 +31,78 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    AudioAsset
-    AudioAssetVolume
-    Border
-    CaptionAsset
-    CaptionMargin
-    ChromaKey
-    Crop
-    HtmlAsset
-    ImageAsset
-    ImageToVideoAsset
-    LumaAsset
-    Offset
-    RichCaptionActive
-    RichCaptionAnimation
-    RichCaptionAsset
-    RichCaptionAssetFont
-    RichCaptionAssetPadding
-    RichTextAlignment
-    RichTextAsset
-    RichTextShadow
-    ShapeAsset
-    ShapeAssetCircle
-    ShapeAssetFill
-    ShapeAssetLine
-    ShapeAssetRectangle
-    ShapeAssetStroke
-    SvgAsset
-    TextAlignment
-    TextAsset
-    TextToImageAsset
-    TextToSpeechAsset
-    TitleAsset
-    VideoAsset
+    from shotstack_sdk.model.audio_asset import AudioAsset
+    from shotstack_sdk.model.caption_asset import CaptionAsset
+    from shotstack_sdk.model.caption_margin import CaptionMargin
+    from shotstack_sdk.model.chroma_key import ChromaKey
+    from shotstack_sdk.model.crop import Crop
+    from shotstack_sdk.model.duck import Duck
+    from shotstack_sdk.model.html5_asset import Html5Asset
+    from shotstack_sdk.model.html_asset import HtmlAsset
+    from shotstack_sdk.model.image_asset import ImageAsset
+    from shotstack_sdk.model.image_to_video_asset import ImageToVideoAsset
+    from shotstack_sdk.model.luma_asset import LumaAsset
+    from shotstack_sdk.model.mute import Mute
+    from shotstack_sdk.model.offset import Offset
+    from shotstack_sdk.model.rich_caption_active import RichCaptionActive
+    from shotstack_sdk.model.rich_caption_animation import RichCaptionAnimation
+    from shotstack_sdk.model.rich_caption_asset import RichCaptionAsset
+    from shotstack_sdk.model.rich_caption_asset_font import RichCaptionAssetFont
+    from shotstack_sdk.model.rich_text_alignment import RichTextAlignment
+    from shotstack_sdk.model.rich_text_asset import RichTextAsset
+    from shotstack_sdk.model.rich_text_border import RichTextBorder
+    from shotstack_sdk.model.rich_text_padding import RichTextPadding
+    from shotstack_sdk.model.rich_text_shadow import RichTextShadow
+    from shotstack_sdk.model.shape_asset import ShapeAsset
+    from shotstack_sdk.model.shape_asset_circle import ShapeAssetCircle
+    from shotstack_sdk.model.shape_asset_fill import ShapeAssetFill
+    from shotstack_sdk.model.shape_asset_line import ShapeAssetLine
+    from shotstack_sdk.model.shape_asset_rectangle import ShapeAssetRectangle
+    from shotstack_sdk.model.shape_asset_stroke import ShapeAssetStroke
+    from shotstack_sdk.model.svg_asset import SvgAsset
+    from shotstack_sdk.model.text_alignment import TextAlignment
+    from shotstack_sdk.model.text_asset import TextAsset
+    from shotstack_sdk.model.text_to_image_asset import TextToImageAsset
+    from shotstack_sdk.model.text_to_speech_asset import TextToSpeechAsset
+    from shotstack_sdk.model.title_asset import TitleAsset
+    from shotstack_sdk.model.tween import Tween
+    from shotstack_sdk.model.video_asset import VideoAsset
+    globals()['AudioAsset'] = AudioAsset
+    globals()['CaptionAsset'] = CaptionAsset
+    globals()['CaptionMargin'] = CaptionMargin
+    globals()['ChromaKey'] = ChromaKey
+    globals()['Crop'] = Crop
+    globals()['Duck'] = Duck
+    globals()['Html5Asset'] = Html5Asset
+    globals()['HtmlAsset'] = HtmlAsset
+    globals()['ImageAsset'] = ImageAsset
+    globals()['ImageToVideoAsset'] = ImageToVideoAsset
+    globals()['LumaAsset'] = LumaAsset
+    globals()['Mute'] = Mute
+    globals()['Offset'] = Offset
+    globals()['RichCaptionActive'] = RichCaptionActive
+    globals()['RichCaptionAnimation'] = RichCaptionAnimation
+    globals()['RichCaptionAsset'] = RichCaptionAsset
+    globals()['RichCaptionAssetFont'] = RichCaptionAssetFont
+    globals()['RichTextAlignment'] = RichTextAlignment
+    globals()['RichTextAsset'] = RichTextAsset
+    globals()['RichTextBorder'] = RichTextBorder
+    globals()['RichTextPadding'] = RichTextPadding
+    globals()['RichTextShadow'] = RichTextShadow
+    globals()['ShapeAsset'] = ShapeAsset
+    globals()['ShapeAssetCircle'] = ShapeAssetCircle
+    globals()['ShapeAssetFill'] = ShapeAssetFill
+    globals()['ShapeAssetLine'] = ShapeAssetLine
+    globals()['ShapeAssetRectangle'] = ShapeAssetRectangle
+    globals()['ShapeAssetStroke'] = ShapeAssetStroke
+    globals()['SvgAsset'] = SvgAsset
+    globals()['TextAlignment'] = TextAlignment
+    globals()['TextAsset'] = TextAsset
+    globals()['TextToImageAsset'] = TextToImageAsset
+    globals()['TextToSpeechAsset'] = TextToSpeechAsset
+    globals()['TitleAsset'] = TitleAsset
+    globals()['Tween'] = Tween
+    globals()['VideoAsset'] = VideoAsset
 
 
 class Asset(ModelComposed):
@@ -92,89 +131,84 @@ class Asset(ModelComposed):
 
     allowed_values = {
         ('type',): {
-            '&#39;video&#39;': 'video',
-            '&#39;image&#39;': 'image',
-            '&#39;text&#39;': 'text',
-            '&#39;rich-text&#39;': 'rich-text',
-            '&#39;audio&#39;': 'audio',
-            '&#39;luma&#39;': 'luma',
-            '&#39;caption&#39;': 'caption',
-            '&#39;rich-caption&#39;': 'rich-caption',
-            '&#39;html&#39;': 'html',
-            '&#39;title&#39;': 'title',
-            '&#39;shape&#39;': 'shape',
-            '&#39;svg&#39;': 'svg',
-            '&#39;text-to-image&#39;': 'text-to-image',
-            '&#39;image-to-video&#39;': 'image-to-video',
-            '&#39;text-to-speech&#39;': 'text-to-speech',
-        },
-        ('shape',): {
-            '&#39;rectangle&#39;': 'rectangle',
-            '&#39;circle&#39;': 'circle',
-            '&#39;line&#39;': 'line',
+            'TEXT-TO-SPEECH': "text-to-speech",
         },
         ('volume_effect',): {
-            '&#39;none&#39;': 'none',
-            '&#39;fadeIn&#39;': 'fadeIn',
-            '&#39;fadeOut&#39;': 'fadeOut',
-            '&#39;fadeInFadeOut&#39;': 'fadeInFadeOut',
+            'NONE': "none",
+            'FADEIN': "fadeIn",
+            'FADEOUT': "fadeOut",
+            'FADEINFADEOUT': "fadeInFadeOut",
         },
         ('style',): {
-            '&#39;minimal&#39;': 'minimal',
-            '&#39;blockbuster&#39;': 'blockbuster',
-            '&#39;vogue&#39;': 'vogue',
-            '&#39;sketchy&#39;': 'sketchy',
-            '&#39;skinny&#39;': 'skinny',
-            '&#39;chunk&#39;': 'chunk',
-            '&#39;chunkLight&#39;': 'chunkLight',
-            '&#39;marker&#39;': 'marker',
-            '&#39;future&#39;': 'future',
-            '&#39;subtitle&#39;': 'subtitle',
+            'MINIMAL': "minimal",
+            'BLOCKBUSTER': "blockbuster",
+            'VOGUE': "vogue",
+            'SKETCHY': "sketchy",
+            'SKINNY': "skinny",
+            'CHUNK': "chunk",
+            'CHUNKLIGHT': "chunkLight",
+            'MARKER': "marker",
+            'FUTURE': "future",
+            'SUBTITLE': "subtitle",
         },
         ('effect',): {
-            '&#39;none&#39;': 'none',
-            '&#39;fadeIn&#39;': 'fadeIn',
-            '&#39;fadeOut&#39;': 'fadeOut',
-            '&#39;fadeInFadeOut&#39;': 'fadeInFadeOut',
+            'NONE': "none",
+            'FADEIN': "fadeIn",
+            'FADEOUT': "fadeOut",
+            'FADEINFADEOUT': "fadeInFadeOut",
         },
         ('position',): {
-            '&#39;top&#39;': 'top',
-            '&#39;topRight&#39;': 'topRight',
-            '&#39;right&#39;': 'right',
-            '&#39;bottomRight&#39;': 'bottomRight',
-            '&#39;bottom&#39;': 'bottom',
-            '&#39;bottomLeft&#39;': 'bottomLeft',
-            '&#39;left&#39;': 'left',
-            '&#39;topLeft&#39;': 'topLeft',
-            '&#39;center&#39;': 'center',
+            'TOP': "top",
+            'TOPRIGHT': "topRight",
+            'RIGHT': "right",
+            'BOTTOMRIGHT': "bottomRight",
+            'BOTTOM': "bottom",
+            'BOTTOMLEFT': "bottomLeft",
+            'LEFT': "left",
+            'TOPLEFT': "topLeft",
+            'CENTER': "center",
         },
         ('size',): {
-            '&#39;xx-small&#39;': 'xx-small',
-            '&#39;x-small&#39;': 'x-small',
-            '&#39;small&#39;': 'small',
-            '&#39;medium&#39;': 'medium',
-            '&#39;large&#39;': 'large',
-            '&#39;x-large&#39;': 'x-large',
-            '&#39;xx-large&#39;': 'xx-large',
+            'XX-SMALL': "xx-small",
+            'X-SMALL': "x-small",
+            'SMALL': "small",
+            'MEDIUM': "medium",
+            'LARGE': "large",
+            'X-LARGE': "x-large",
+            'XX-LARGE': "xx-large",
         },
         ('aspect_ratio',): {
-            '&#39;1:1&#39;': '1:1',
-            '&#39;4:3&#39;': '4:3',
-            '&#39;16:9&#39;': '16:9',
-            '&#39;9:16&#39;': '9:16',
-            '&#39;3:4&#39;': '3:4',
-            '&#39;21:9&#39;': '21:9',
-            '&#39;9:21&#39;': '9:21',
+            '1:1': "1:1",
+            '4:3': "4:3",
+            '16:9': "16:9",
+            '9:16': "9:16",
+            '3:4': "3:4",
+            '21:9': "21:9",
+            '9:21': "9:21",
+        },
+        ('shape',): {
+            'RECTANGLE': "rectangle",
+            'CIRCLE': "circle",
+            'LINE': "line",
         },
     }
 
     validations = {
-        ('src',): {
-            'min_length': 1,
-        },
         ('speed',): {
             'inclusive_maximum': 10,
             'inclusive_minimum': 0,
+        },
+        ('css',): {
+            'max_length': 500000,
+        },
+        ('js',): {
+            'max_length': 500000,
+        },
+        ('src',): {
+            'min_length': 1,
+        },
+        ('html',): {
+            'max_length': 1000000,
         },
     }
 
@@ -195,16 +229,13 @@ class Asset(ModelComposed):
         lazy_import()
         return {
             'type': (str,),  # noqa: E501
-            'src': (str,),  # noqa: E501
-            'text': (str,),  # noqa: E501
-            'html': (str,),  # noqa: E501
-            'shape': (str,),  # noqa: E501
-            'prompt': (str,),  # noqa: E501
-            'voice': (str,),  # noqa: E501
+            'model': (str,),  # noqa: E501
+            'options': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'transcode': (bool,),  # noqa: E501
             'trim': (float,),  # noqa: E501
-            'volume': (AudioAssetVolume,),  # noqa: E501
+            'volume': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'volume_effect': (str,),  # noqa: E501
+            'mute': (Mute,),  # noqa: E501
             'speed': (float,),  # noqa: E501
             'crop': (Crop,),  # noqa: E501
             'chroma_key': (ChromaKey,),  # noqa: E501
@@ -218,14 +249,16 @@ class Asset(ModelComposed):
             'ellipsis': (str,),  # noqa: E501
             'style': (str,),  # noqa: E501
             'shadow': (RichTextShadow,),  # noqa: E501
-            'border': (Border,),  # noqa: E501
-            'padding': (RichCaptionAssetPadding,),  # noqa: E501
+            'border': (RichTextBorder,),  # noqa: E501
+            'padding': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'align': (RichTextAlignment,),  # noqa: E501
             'effect': (str,),  # noqa: E501
+            'duck': (Duck,),  # noqa: E501
             'margin': (CaptionMargin,),  # noqa: E501
             'active': (RichCaptionActive,),  # noqa: E501
             'css': (str,),  # noqa: E501
             'position': (str,),  # noqa: E501
+            'js': (str,),  # noqa: E501
             'color': (str,),  # noqa: E501
             'size': (str,),  # noqa: E501
             'offset': (Offset,),  # noqa: E501
@@ -236,29 +269,21 @@ class Asset(ModelComposed):
             'aspect_ratio': (str,),  # noqa: E501
             'language': (str,),  # noqa: E501
             'newscaster': (bool,),  # noqa: E501
+            'src': (str,),  # noqa: E501
+            'prompt': (str,),  # noqa: E501
+            'text': (str,),  # noqa: E501
+            'html': (str,),  # noqa: E501
+            'shape': (str,),  # noqa: E501
+            'voice': (str,),  # noqa: E501
         }
 
     @cached_property
     def discriminator():
         lazy_import()
         val = {
-            'audio': AudioAsset,
-            'caption': CaptionAsset,
-            'html': HtmlAsset,
-            'image': ImageAsset,
-            'image-to-video': ImageToVideoAsset,
-            'luma': LumaAsset,
-            'rich-caption': RichCaptionAsset,
-            'rich-text': RichTextAsset,
-            'shape': ShapeAsset,
-            'svg': SvgAsset,
-            'text': TextAsset,
-            'text-to-image': TextToImageAsset,
-            'text-to-speech': TextToSpeechAsset,
-            'title': TitleAsset,
-            'video': VideoAsset,
             'AudioAsset': AudioAsset,
             'CaptionAsset': CaptionAsset,
+            'Html5Asset': Html5Asset,
             'HtmlAsset': HtmlAsset,
             'ImageAsset': ImageAsset,
             'ImageToVideoAsset': ImageToVideoAsset,
@@ -272,6 +297,22 @@ class Asset(ModelComposed):
             'TextToSpeechAsset': TextToSpeechAsset,
             'TitleAsset': TitleAsset,
             'VideoAsset': VideoAsset,
+            'audio': AudioAsset,
+            'caption': CaptionAsset,
+            'html': HtmlAsset,
+            'html5': Html5Asset,
+            'image': ImageAsset,
+            'image-to-video': ImageToVideoAsset,
+            'luma': LumaAsset,
+            'rich-caption': RichCaptionAsset,
+            'rich-text': RichTextAsset,
+            'shape': ShapeAsset,
+            'svg': SvgAsset,
+            'text': TextAsset,
+            'text-to-image': TextToImageAsset,
+            'text-to-speech': TextToSpeechAsset,
+            'title': TitleAsset,
+            'video': VideoAsset,
         }
         if not val:
             return None
@@ -279,16 +320,13 @@ class Asset(ModelComposed):
 
     attribute_map = {
         'type': 'type',  # noqa: E501
-        'src': 'src',  # noqa: E501
-        'text': 'text',  # noqa: E501
-        'html': 'html',  # noqa: E501
-        'shape': 'shape',  # noqa: E501
-        'prompt': 'prompt',  # noqa: E501
-        'voice': 'voice',  # noqa: E501
+        'model': 'model',  # noqa: E501
+        'options': 'options',  # noqa: E501
         'transcode': 'transcode',  # noqa: E501
         'trim': 'trim',  # noqa: E501
         'volume': 'volume',  # noqa: E501
         'volume_effect': 'volumeEffect',  # noqa: E501
+        'mute': 'mute',  # noqa: E501
         'speed': 'speed',  # noqa: E501
         'crop': 'crop',  # noqa: E501
         'chroma_key': 'chromaKey',  # noqa: E501
@@ -306,10 +344,12 @@ class Asset(ModelComposed):
         'padding': 'padding',  # noqa: E501
         'align': 'align',  # noqa: E501
         'effect': 'effect',  # noqa: E501
+        'duck': 'duck',  # noqa: E501
         'margin': 'margin',  # noqa: E501
         'active': 'active',  # noqa: E501
         'css': 'css',  # noqa: E501
         'position': 'position',  # noqa: E501
+        'js': 'js',  # noqa: E501
         'color': 'color',  # noqa: E501
         'size': 'size',  # noqa: E501
         'offset': 'offset',  # noqa: E501
@@ -320,6 +360,12 @@ class Asset(ModelComposed):
         'aspect_ratio': 'aspectRatio',  # noqa: E501
         'language': 'language',  # noqa: E501
         'newscaster': 'newscaster',  # noqa: E501
+        'src': 'src',  # noqa: E501
+        'prompt': 'prompt',  # noqa: E501
+        'text': 'text',  # noqa: E501
+        'html': 'html',  # noqa: E501
+        'shape': 'shape',  # noqa: E501
+        'voice': 'voice',  # noqa: E501
     }
 
     read_only_vars = {
@@ -331,13 +377,7 @@ class Asset(ModelComposed):
         """Asset - a model defined in OpenAPI
 
         Keyword Args:
-            type (str): The type of asset - set to `video` for videos.. defaults to 'video', must be one of ['video', 'image', 'text', 'rich-text', 'audio', 'luma', 'caption', 'rich-caption', 'html', 'title', 'shape', 'svg', 'text-to-image', 'image-to-video', 'text-to-speech', ]  # noqa: E501
-            src (str): The image source URL. The URL must be publicly accessible or include credentials.
-            text (str): The text to convert to speech.
-            html (str): The HTML text string. See list of [supported HTML tags](https://shotstack.io/docs/guide/architecting-an-application/html-support/#supported-html-tags).
-            shape (str): The shape to display.
-            prompt (str): The instructions for modifying the image into a video sequence.
-            voice (str): The voice to use for the text-to-speech conversion.
+            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to "text-to-speech", must be one of ["text-to-speech", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -368,10 +408,13 @@ class Asset(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            model (str): The generation model to use when `prompt` is set (e.g. `polly-neural`, `elevenlabs-tts`, `elevenlabs-music`). Defaults to `elevenlabs-tts` (with a default voice) if omitted. Each model's available options are defined by the model registry.. [optional]  # noqa: E501
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Model-specific generation settings. Valid keys and values depend on the chosen `model` and are defined by the model registry. Omitted options use the model's defaults. Unknown or invalid options are rejected.. [optional]  # noqa: E501
             transcode (bool): Set to `true` to force re-encoding of the video during preprocessing. This can help resolve compatibility issues, fix rotation problems, synchronize audio, or convert formats. The video will be processed to ensure optimal compatibility with the rendering engine.. [optional]  # noqa: E501
             trim (float): The start trim point of the audio clip, in seconds (defaults to 0). Audio will start from the trim point. The audio will play until the file ends or the Clip length is reached.. [optional]  # noqa: E501
-            volume (AudioAssetVolume): [optional]  # noqa: E501
+            volume (bool, date, datetime, dict, float, int, list, str, none_type): Set the volume of the audio clip. Use a number or an array of [Tween](./#tocs_tween) objects to create custom volume transitions.. [optional]  # noqa: E501
             volume_effect (str): Preset volume effects to apply to the video asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
+            mute (Mute): [optional]  # noqa: E501
             speed (float): Adjust the playback speed of the audio clip between 0 (paused) and 10 (10x normal speed), where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to adjust the Clip length.. [optional]  # noqa: E501
             crop (Crop): [optional]  # noqa: E501
             chroma_key (ChromaKey): [optional]  # noqa: E501
@@ -385,14 +428,16 @@ class Asset(ModelComposed):
             ellipsis (str): The string to display when text overflows its bounding box. Set to an ellipsis character or custom string to indicate truncated text.. [optional]  # noqa: E501
             style (str): Uses a preset to apply font properties and styling to the title. <ul>   <li>`minimal`</li>   <li>`blockbuster`</li>   <li>`vogue`</li>   <li>`sketchy`</li>   <li>`skinny`</li>   <li>`chunk`</li>   <li>`chunkLight`</li>   <li>`marker`</li>   <li>`future`</li>   <li>`subtitle`</li> </ul>. [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
-            border (Border): [optional]  # noqa: E501
-            padding (RichCaptionAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the caption bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             effect (str): The effect to apply to the audio asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
+            duck (Duck): [optional]  # noqa: E501
             margin (CaptionMargin): [optional]  # noqa: E501
             active (RichCaptionActive): [optional]  # noqa: E501
-            css (str): The CSS text string to apply styling to the HTML. See list of  [support CSS properties](https://shotstack.io/docs/guide/architecting-an-application/html-support/#supported-css-properties).. [optional]  # noqa: E501
+            css (str): The CSS string applied to the HTML. Max 500,000 characters.. [optional]  # noqa: E501
             position (str): Place the title in one of nine predefined positions of the viewport. <ul>   <li>`top` - top (center)</li>   <li>`topRight` - top right</li>   <li>`right` - right (center)</li>   <li>`bottomRight` - bottom right</li>   <li>`bottom` - bottom (center)</li>   <li>`bottomLeft` - bottom left</li>   <li>`left` - left (center)</li>   <li>`topLeft` - top left</li>   <li>`center` - center</li> </ul>. [optional]  # noqa: E501
+            js (str): Optional JavaScript. Use for chart libraries, animations, or DOM manipulation. `gsap`, `d3`, `anime` and `lottie` are always available. CSS animations, transitions, and `Element.animate()` are also captured automatically. Max 500,000 characters. . [optional]  # noqa: E501
             color (str): Set the text color using hexadecimal color notation. Transparency is supported by setting the first two characters of the hex string (opposite to HTML),  i.e. #80ffffff will be white with  50% transparency.. [optional]  # noqa: E501
             size (str): Set the relative size of the text using predefined sizes from xx-small to xx-large. <ul>   <li>`xx-small`</li>   <li>`x-small`</li>   <li>`small`</li>   <li>`medium`</li>   <li>`large`</li>   <li>`x-large`</li>   <li>`xx-large`</li> </ul>. [optional]  # noqa: E501
             offset (Offset): [optional]  # noqa: E501
@@ -403,9 +448,15 @@ class Asset(ModelComposed):
             aspect_ratio (str): The aspect ratio (shape) of the video output.. [optional]  # noqa: E501
             language (str): The language code for the text-to-speech conversion.. [optional]  # noqa: E501
             newscaster (bool): Set the voice to newscaster mode.. [optional] if omitted the server will use the default value of False  # noqa: E501
+            src (str): The image source URL. The URL must be publicly accessible or include credentials.. [optional]  # noqa: E501
+            prompt (str): The instructions for modifying the image into a video sequence.. [optional]  # noqa: E501
+            text (str): The text to convert to speech.. [optional]  # noqa: E501
+            html (str): The HTML markup for the asset. Max 1,000,000 characters.. [optional]  # noqa: E501
+            shape (str): The shape to display.. [optional]  # noqa: E501
+            voice (str): The voice to use for the text-to-speech conversion.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'video')
+        type = kwargs.get('type', "text-to-speech")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -473,13 +524,7 @@ class Asset(ModelComposed):
         """Asset - a model defined in OpenAPI
 
         Keyword Args:
-            type (str): The type of asset - set to `video` for videos.. defaults to 'video', must be one of ['video', 'image', 'text', 'rich-text', 'audio', 'luma', 'caption', 'rich-caption', 'html', 'title', 'shape', 'svg', 'text-to-image', 'image-to-video', 'text-to-speech', ]  # noqa: E501
-            src (str): The image source URL. The URL must be publicly accessible or include credentials.
-            text (str): The text to convert to speech.
-            html (str): The HTML text string. See list of [supported HTML tags](https://shotstack.io/docs/guide/architecting-an-application/html-support/#supported-html-tags).
-            shape (str): The shape to display.
-            prompt (str): The instructions for modifying the image into a video sequence.
-            voice (str): The voice to use for the text-to-speech conversion.
+            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to "text-to-speech", must be one of ["text-to-speech", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -510,10 +555,13 @@ class Asset(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            model (str): The generation model to use when `prompt` is set (e.g. `polly-neural`, `elevenlabs-tts`, `elevenlabs-music`). Defaults to `elevenlabs-tts` (with a default voice) if omitted. Each model's available options are defined by the model registry.. [optional]  # noqa: E501
+            options ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}): Model-specific generation settings. Valid keys and values depend on the chosen `model` and are defined by the model registry. Omitted options use the model's defaults. Unknown or invalid options are rejected.. [optional]  # noqa: E501
             transcode (bool): Set to `true` to force re-encoding of the video during preprocessing. This can help resolve compatibility issues, fix rotation problems, synchronize audio, or convert formats. The video will be processed to ensure optimal compatibility with the rendering engine.. [optional]  # noqa: E501
             trim (float): The start trim point of the audio clip, in seconds (defaults to 0). Audio will start from the trim point. The audio will play until the file ends or the Clip length is reached.. [optional]  # noqa: E501
-            volume (AudioAssetVolume): [optional]  # noqa: E501
+            volume (bool, date, datetime, dict, float, int, list, str, none_type): Set the volume of the audio clip. Use a number or an array of [Tween](./#tocs_tween) objects to create custom volume transitions.. [optional]  # noqa: E501
             volume_effect (str): Preset volume effects to apply to the video asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
+            mute (Mute): [optional]  # noqa: E501
             speed (float): Adjust the playback speed of the audio clip between 0 (paused) and 10 (10x normal speed), where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to adjust the Clip length.. [optional]  # noqa: E501
             crop (Crop): [optional]  # noqa: E501
             chroma_key (ChromaKey): [optional]  # noqa: E501
@@ -527,14 +575,16 @@ class Asset(ModelComposed):
             ellipsis (str): The string to display when text overflows its bounding box. Set to an ellipsis character or custom string to indicate truncated text.. [optional]  # noqa: E501
             style (str): Uses a preset to apply font properties and styling to the title. <ul>   <li>`minimal`</li>   <li>`blockbuster`</li>   <li>`vogue`</li>   <li>`sketchy`</li>   <li>`skinny`</li>   <li>`chunk`</li>   <li>`chunkLight`</li>   <li>`marker`</li>   <li>`future`</li>   <li>`subtitle`</li> </ul>. [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
-            border (Border): [optional]  # noqa: E501
-            padding (RichCaptionAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the caption bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             effect (str): The effect to apply to the audio asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
+            duck (Duck): [optional]  # noqa: E501
             margin (CaptionMargin): [optional]  # noqa: E501
             active (RichCaptionActive): [optional]  # noqa: E501
-            css (str): The CSS text string to apply styling to the HTML. See list of  [support CSS properties](https://shotstack.io/docs/guide/architecting-an-application/html-support/#supported-css-properties).. [optional]  # noqa: E501
+            css (str): The CSS string applied to the HTML. Max 500,000 characters.. [optional]  # noqa: E501
             position (str): Place the title in one of nine predefined positions of the viewport. <ul>   <li>`top` - top (center)</li>   <li>`topRight` - top right</li>   <li>`right` - right (center)</li>   <li>`bottomRight` - bottom right</li>   <li>`bottom` - bottom (center)</li>   <li>`bottomLeft` - bottom left</li>   <li>`left` - left (center)</li>   <li>`topLeft` - top left</li>   <li>`center` - center</li> </ul>. [optional]  # noqa: E501
+            js (str): Optional JavaScript. Use for chart libraries, animations, or DOM manipulation. `gsap`, `d3`, `anime` and `lottie` are always available. CSS animations, transitions, and `Element.animate()` are also captured automatically. Max 500,000 characters. . [optional]  # noqa: E501
             color (str): Set the text color using hexadecimal color notation. Transparency is supported by setting the first two characters of the hex string (opposite to HTML),  i.e. #80ffffff will be white with  50% transparency.. [optional]  # noqa: E501
             size (str): Set the relative size of the text using predefined sizes from xx-small to xx-large. <ul>   <li>`xx-small`</li>   <li>`x-small`</li>   <li>`small`</li>   <li>`medium`</li>   <li>`large`</li>   <li>`x-large`</li>   <li>`xx-large`</li> </ul>. [optional]  # noqa: E501
             offset (Offset): [optional]  # noqa: E501
@@ -545,9 +595,15 @@ class Asset(ModelComposed):
             aspect_ratio (str): The aspect ratio (shape) of the video output.. [optional]  # noqa: E501
             language (str): The language code for the text-to-speech conversion.. [optional]  # noqa: E501
             newscaster (bool): Set the voice to newscaster mode.. [optional] if omitted the server will use the default value of False  # noqa: E501
+            src (str): The image source URL. The URL must be publicly accessible or include credentials.. [optional]  # noqa: E501
+            prompt (str): The instructions for modifying the image into a video sequence.. [optional]  # noqa: E501
+            text (str): The text to convert to speech.. [optional]  # noqa: E501
+            html (str): The HTML markup for the asset. Max 1,000,000 characters.. [optional]  # noqa: E501
+            shape (str): The shape to display.. [optional]  # noqa: E501
+            voice (str): The voice to use for the text-to-speech conversion.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'video')
+        type = kwargs.get('type', "text-to-speech")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -615,6 +671,7 @@ class Asset(ModelComposed):
           'oneOf': [
               AudioAsset,
               CaptionAsset,
+              Html5Asset,
               HtmlAsset,
               ImageAsset,
               ImageToVideoAsset,

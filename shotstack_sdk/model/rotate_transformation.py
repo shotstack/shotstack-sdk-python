@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    RotateTransformationAngle
+    from shotstack_sdk.model.tween import Tween
+    globals()['Tween'] = Tween
 
 
 class RotateTransformation(ModelNormal):
@@ -80,7 +81,7 @@ class RotateTransformation(ModelNormal):
         """
         lazy_import()
         return {
-            'angle': (RotateTransformationAngle,),  # noqa: E501
+            'angle': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -133,7 +134,7 @@ class RotateTransformation(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            angle (RotateTransformationAngle): [optional]  # noqa: E501
+            angle (bool, date, datetime, dict, float, int, list, str, none_type): Rotate a clip by the specified angle in degrees. Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -215,7 +216,7 @@ class RotateTransformation(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            angle (RotateTransformationAngle): [optional]  # noqa: E501
+            angle (bool, date, datetime, dict, float, int, list, str, none_type): Rotate a clip by the specified angle in degrees. Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

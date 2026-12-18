@@ -31,9 +31,12 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Enhancements
-    Size
-    Speed
+    from shotstack_sdk.model.enhancements import Enhancements
+    from shotstack_sdk.model.size import Size
+    from shotstack_sdk.model.speed import Speed
+    globals()['Enhancements'] = Enhancements
+    globals()['Size'] = Size
+    globals()['Speed'] = Speed
 
 
 class Rendition(ModelNormal):
@@ -62,33 +65,33 @@ class Rendition(ModelNormal):
 
     allowed_values = {
         ('format',): {
-            '&#39;mp4&#39;': 'mp4',
-            '&#39;webm&#39;': 'webm',
-            '&#39;mov&#39;': 'mov',
-            '&#39;avi&#39;': 'avi',
-            '&#39;mkv&#39;': 'mkv',
-            '&#39;ogv&#39;': 'ogv',
-            '&#39;wmv&#39;': 'wmv',
-            '&#39;avif&#39;': 'avif',
-            '&#39;gif&#39;': 'gif',
-            '&#39;mp3&#39;': 'mp3',
-            '&#39;wav&#39;': 'wav',
-            '&#39;jpg&#39;': 'jpg',
-            '&#39;png&#39;': 'png',
-            '&#39;webp&#39;': 'webp',
-            '&#39;tif&#39;': 'tif',
+            'MP4': "mp4",
+            'WEBM': "webm",
+            'MOV': "mov",
+            'AVI': "avi",
+            'MKV': "mkv",
+            'OGV': "ogv",
+            'WMV': "wmv",
+            'AVIF': "avif",
+            'GIF': "gif",
+            'MP3': "mp3",
+            'WAV': "wav",
+            'JPG': "jpg",
+            'PNG': "png",
+            'WEBP': "webp",
+            'TIF': "tif",
         },
         ('fit',): {
-            '&#39;cover&#39;': 'cover',
-            '&#39;contain&#39;': 'contain',
-            '&#39;crop&#39;': 'crop',
+            'COVER': "cover",
+            'CONTAIN': "contain",
+            'CROP': "crop",
         },
         ('resolution',): {
-            '&#39;preview&#39;': 'preview',
-            '&#39;mobile&#39;': 'mobile',
-            '&#39;sd&#39;': 'sd',
-            '&#39;hd&#39;': 'hd',
-            '&#39;fhd&#39;': 'fhd',
+            'PREVIEW': "preview",
+            'MOBILE': "mobile",
+            'SD': "sd",
+            'HD': "hd",
+            'FHD': "fhd",
         },
         ('fps',): {
             '12': 12,
@@ -116,7 +119,14 @@ class Rendition(ModelNormal):
         },
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 

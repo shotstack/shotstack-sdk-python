@@ -31,9 +31,12 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    CaptionBackground
-    CaptionFont
-    CaptionMargin
+    from shotstack_sdk.model.caption_background import CaptionBackground
+    from shotstack_sdk.model.caption_font import CaptionFont
+    from shotstack_sdk.model.caption_margin import CaptionMargin
+    globals()['CaptionBackground'] = CaptionBackground
+    globals()['CaptionFont'] = CaptionFont
+    globals()['CaptionMargin'] = CaptionMargin
 
 
 class CaptionAsset(ModelNormal):
@@ -62,7 +65,7 @@ class CaptionAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;caption&#39;': 'caption',
+            'CAPTION': "caption",
         },
     }
 
@@ -70,7 +73,7 @@ class CaptionAsset(ModelNormal):
         ('src',): {
             'min_length': 1,
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/\S/'[1:-1],  # noqa: E501
             },
         },
         ('speed',): {
@@ -133,7 +136,7 @@ class CaptionAsset(ModelNormal):
             src (str): The URL to an SRT or VTT subtitles file, or an alias reference to auto-generate captions from an audio or video clip. For file URLs, the URL must be publicly accessible or include credentials. For auto-captioning, use the format `alias://clip-name` where clip-name is the alias of an audio, video, or text-to-speech clip. The system will automatically transcribe the audio and detect the language.
 
         Keyword Args:
-            type (str): The type of asset - set to `caption` for captions.. defaults to 'caption', must be one of ['caption', ]  # noqa: E501
+            type (str): The type of asset - set to `caption` for captions.. defaults to "caption", must be one of ["caption", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -171,7 +174,7 @@ class CaptionAsset(ModelNormal):
             speed (float): Adjust the playback speed of the captions between 0 (paused) and 10 (10x normal speed) where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to  adjust the Clip length. For example, if you set speed to 0.5, the clip will need to be 2x as long to play the entire captions (i.e. original length / 0.5). If you set speed to 2, the clip will need to be half as long to play the entire captions (i.e. original length / 2).. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'caption')
+        type = kwargs.get('type', "caption")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -226,7 +229,7 @@ class CaptionAsset(ModelNormal):
             src (str): The URL to an SRT or VTT subtitles file, or an alias reference to auto-generate captions from an audio or video clip. For file URLs, the URL must be publicly accessible or include credentials. For auto-captioning, use the format `alias://clip-name` where clip-name is the alias of an audio, video, or text-to-speech clip. The system will automatically transcribe the audio and detect the language.
 
         Keyword Args:
-            type (str): The type of asset - set to `caption` for captions.. defaults to 'caption', must be one of ['caption', ]  # noqa: E501
+            type (str): The type of asset - set to `caption` for captions.. defaults to "caption", must be one of ["caption", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -264,7 +267,7 @@ class CaptionAsset(ModelNormal):
             speed (float): Adjust the playback speed of the captions between 0 (paused) and 10 (10x normal speed) where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to  adjust the Clip length. For example, if you set speed to 0.5, the clip will need to be 2x as long to play the entire captions (i.e. original length / 0.5). If you set speed to 2, the clip will need to be half as long to play the entire captions (i.e. original length / 2).. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'caption')
+        type = kwargs.get('type', "caption")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

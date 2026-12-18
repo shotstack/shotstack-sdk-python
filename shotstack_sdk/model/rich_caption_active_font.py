@@ -57,21 +57,21 @@ class RichCaptionActiveFont(ModelNormal):
 
     allowed_values = {
         ('text_decoration',): {
-            '&#39;none&#39;': 'none',
-            '&#39;underline&#39;': 'underline',
-            '&#39;line-through&#39;': 'line-through',
+            'NONE': "none",
+            'UNDERLINE': "underline",
+            'LINE-THROUGH': "line-through",
         },
     }
 
     validations = {
         ('color',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[A-Fa-f0-9]{6}$/'[1:-1],  # noqa: E501
             },
         },
         ('background',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[A-Fa-f0-9]{6}$/'[1:-1],  # noqa: E501
             },
         },
         ('opacity',): {
@@ -100,7 +100,7 @@ class RichCaptionActiveFont(ModelNormal):
         """
         return {
             'family': (str,),  # noqa: E501
-            'weight': (object,),  # noqa: E501
+            'weight': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'color': (str,),  # noqa: E501
             'background': (str,),  # noqa: E501
             'opacity': (float,),  # noqa: E501
@@ -165,12 +165,12 @@ class RichCaptionActiveFont(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             family (str): The font family for the active word. Inherits from the base font.family when not set.. [optional]  # noqa: E501
-            weight (object): The weight of the font for the active word. Can be a number (100-900) or a string. Inherits from the base font.weight when not set. . [optional]  # noqa: E501
+            weight (bool, date, datetime, dict, float, int, list, str, none_type): The weight of the font for the active word. Can be a number (100-900) or a string. Inherits from the base font.weight when not set. . [optional]  # noqa: E501
             color (str): The active word color using hexadecimal color notation.. [optional]  # noqa: E501
             background (str): The background color behind the active word using hexadecimal color notation.. [optional]  # noqa: E501
             opacity (float): The opacity of the active word where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 1  # noqa: E501
             size (float): The font size of the active word in pixels.. [optional]  # noqa: E501
-            text_decoration (str): Text decoration to apply to the active word.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
+            text_decoration (str): Text decoration to apply to the active word.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -253,12 +253,12 @@ class RichCaptionActiveFont(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             family (str): The font family for the active word. Inherits from the base font.family when not set.. [optional]  # noqa: E501
-            weight (object): The weight of the font for the active word. Can be a number (100-900) or a string. Inherits from the base font.weight when not set. . [optional]  # noqa: E501
+            weight (bool, date, datetime, dict, float, int, list, str, none_type): The weight of the font for the active word. Can be a number (100-900) or a string. Inherits from the base font.weight when not set. . [optional]  # noqa: E501
             color (str): The active word color using hexadecimal color notation.. [optional]  # noqa: E501
             background (str): The background color behind the active word using hexadecimal color notation.. [optional]  # noqa: E501
             opacity (float): The opacity of the active word where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 1  # noqa: E501
             size (float): The font size of the active word in pixels.. [optional]  # noqa: E501
-            text_decoration (str): Text decoration to apply to the active word.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
+            text_decoration (str): Text decoration to apply to the active word.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

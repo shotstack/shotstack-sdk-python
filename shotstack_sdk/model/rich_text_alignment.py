@@ -57,14 +57,14 @@ class RichTextAlignment(ModelNormal):
 
     allowed_values = {
         ('horizontal',): {
-            '&#39;left&#39;': 'left',
-            '&#39;center&#39;': 'center',
-            '&#39;right&#39;': 'right',
+            'LEFT': "left",
+            'CENTER': "center",
+            'RIGHT': "right",
         },
         ('vertical',): {
-            '&#39;top&#39;': 'top',
-            '&#39;middle&#39;': 'middle',
-            '&#39;bottom&#39;': 'bottom',
+            'TOP': "top",
+            'MIDDLE': "middle",
+            'BOTTOM': "bottom",
         },
     }
 
@@ -141,8 +141,8 @@ class RichTextAlignment(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            horizontal (str): The horizontal alignment of the text.. [optional] if omitted the server will use the default value of 'center'  # noqa: E501
-            vertical (str): The vertical alignment of the text within the bounding box.. [optional] if omitted the server will use the default value of 'middle'  # noqa: E501
+            horizontal (str): The horizontal alignment of the text.. [optional] if omitted the server will use the default value of "center"  # noqa: E501
+            vertical (str): The vertical alignment of the text within the bounding box.. [optional] if omitted the server will use the default value of "middle"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -224,8 +224,8 @@ class RichTextAlignment(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            horizontal (str): The horizontal alignment of the text.. [optional] if omitted the server will use the default value of 'center'  # noqa: E501
-            vertical (str): The vertical alignment of the text within the bounding box.. [optional] if omitted the server will use the default value of 'middle'  # noqa: E501
+            horizontal (str): The horizontal alignment of the text.. [optional] if omitted the server will use the default value of "center"  # noqa: E501
+            vertical (str): The vertical alignment of the text within the bounding box.. [optional] if omitted the server will use the default value of "middle"  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

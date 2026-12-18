@@ -64,7 +64,7 @@ class RichTextStroke(ModelNormal):
         },
         ('color',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[A-Fa-f0-9]{6}$/'[1:-1],  # noqa: E501
             },
         },
         ('opacity',): {
@@ -146,7 +146,7 @@ class RichTextStroke(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             width (float): The width of the stroke in pixels. Must be 0 or greater.. [optional] if omitted the server will use the default value of 0  # noqa: E501
-            color (str): The stroke color using hexadecimal color notation.. [optional] if omitted the server will use the default value of '#000000'  # noqa: E501
+            color (str): The stroke color using hexadecimal color notation.. [optional] if omitted the server will use the default value of "#000000"  # noqa: E501
             opacity (float): The opacity of the stroke where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 1  # noqa: E501
         """
 
@@ -230,7 +230,7 @@ class RichTextStroke(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             width (float): The width of the stroke in pixels. Must be 0 or greater.. [optional] if omitted the server will use the default value of 0  # noqa: E501
-            color (str): The stroke color using hexadecimal color notation.. [optional] if omitted the server will use the default value of '#000000'  # noqa: E501
+            color (str): The stroke color using hexadecimal color notation.. [optional] if omitted the server will use the default value of "#000000"  # noqa: E501
             opacity (float): The opacity of the stroke where 1 is opaque and 0 is transparent.. [optional] if omitted the server will use the default value of 1  # noqa: E501
         """
 

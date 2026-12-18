@@ -57,9 +57,9 @@ class Soundtrack(ModelNormal):
 
     allowed_values = {
         ('effect',): {
-            '&#39;fadeIn&#39;': 'fadeIn',
-            '&#39;fadeOut&#39;': 'fadeOut',
-            '&#39;fadeInFadeOut&#39;': 'fadeInFadeOut',
+            'FADEIN': "fadeIn",
+            'FADEOUT': "fadeOut",
+            'FADEINFADEOUT': "fadeInFadeOut",
         },
     }
 
@@ -67,7 +67,7 @@ class Soundtrack(ModelNormal):
         ('src',): {
             'min_length': 1,
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/\S/'[1:-1],  # noqa: E501
             },
         },
     }

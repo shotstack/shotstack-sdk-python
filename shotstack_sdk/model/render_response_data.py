@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Edit
+    from shotstack_sdk.model.edit import Edit
+    globals()['Edit'] = Edit
 
 
 class RenderResponseData(ModelNormal):
@@ -60,20 +61,28 @@ class RenderResponseData(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            '&#39;queued&#39;': 'queued',
-            '&#39;fetching&#39;': 'fetching',
-            '&#39;preprocessing&#39;': 'preprocessing',
-            '&#39;rendering&#39;': 'rendering',
-            '&#39;saving&#39;': 'saving',
-            '&#39;done&#39;': 'done',
-            '&#39;failed&#39;': 'failed',
+            'QUEUED': "queued",
+            'FETCHING': "fetching",
+            'PREPROCESSING': "preprocessing",
+            'RENDERING': "rendering",
+            'GENERATING': "generating",
+            'SAVING': "saving",
+            'DONE': "done",
+            'FAILED': "failed",
         },
     }
 
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -97,8 +106,8 @@ class RenderResponseData(ModelNormal):
             'duration': (float,),  # noqa: E501
             'render_time': (float,),  # noqa: E501
             'url': (str,),  # noqa: E501
-            'poster': (str,),  # noqa: E501
-            'thumbnail': (str,),  # noqa: E501
+            'poster': (str, none_type,),  # noqa: E501
+            'thumbnail': (str, none_type,),  # noqa: E501
             'data': (Edit,),  # noqa: E501
             'created': (str,),  # noqa: E501
             'updated': (str,),  # noqa: E501
@@ -138,7 +147,7 @@ class RenderResponseData(ModelNormal):
         Args:
             id (str): The id of the render task in UUID format.
             owner (str): The owner id of the render task.
-            status (str): The status of the render task. <ul>   <li>`queued` - render is queued waiting to be rendered</li>   <li>`fetching` - assets are being fetched</li>   <li>`preprocessing` - video assets are being processed for compatibility</li>   <li>`rendering` - the asset is being rendered</li>   <li>`saving` - the final asset is being saved to storage</li>   <li>`done` - the asset is ready to be downloaded</li>   <li>`failed` - there was an error rendering the asset</li> </ul>
+            status (str): The status of the render task. <ul>   <li>`queued` - render is queued waiting to be rendered</li>   <li>`fetching` - assets are being fetched</li>   <li>`preprocessing` - video assets are being processed for compatibility</li>   <li>`rendering` - the asset is being rendered</li>   <li>`generating` - AI/media generation is in progress</li>   <li>`saving` - the final asset is being saved to storage</li>   <li>`done` - the asset is ready to be downloaded</li>   <li>`failed` - there was an error rendering the asset</li> </ul>
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -175,9 +184,9 @@ class RenderResponseData(ModelNormal):
             error (str): An error message, only displayed if an error occurred.. [optional]  # noqa: E501
             duration (float): The output video or audio length in seconds.. [optional]  # noqa: E501
             render_time (float): The time taken to render the asset in milliseconds.. [optional]  # noqa: E501
-            url (str): The URL of the final asset. This will only be available if status is done. This is a temporary URL and will be deleted after 24 hours. By default all assets are copied to the Shotstack hosting and CDN destination.. [optional]  # noqa: E501
-            poster (str): The URL of the poster image if requested. This will only be available if status is done.. [optional]  # noqa: E501
-            thumbnail (str): The URL of the thumbnail image if requested. This will only be available if status is done.. [optional]  # noqa: E501
+            url (str): A temporary download link to the final asset. This will only be available if status is done. By default all assets are also copied to the [Shotstack hosting and CDN](https://shotstack.io/docs/guide/serving-assets/hosting/) destination, where they stay until you delete them. Serve the asset to your users from its CDN URL, `https://cdn.shotstack.io/au/{version}/{owner}/{id}.{format}`, not from this link, which expires after 24 hours.. [optional]  # noqa: E501
+            poster (str, none_type): The URL of the poster image if requested. This will only be available if status is done.. [optional]  # noqa: E501
+            thumbnail (str, none_type): The URL of the thumbnail image if requested. This will only be available if status is done.. [optional]  # noqa: E501
             data (Edit): [optional]  # noqa: E501
             created (str): The time the render task was initially queued.. [optional]  # noqa: E501
             updated (str): The time the render status was last updated.. [optional]  # noqa: E501
@@ -237,7 +246,7 @@ class RenderResponseData(ModelNormal):
         Args:
             id (str): The id of the render task in UUID format.
             owner (str): The owner id of the render task.
-            status (str): The status of the render task. <ul>   <li>`queued` - render is queued waiting to be rendered</li>   <li>`fetching` - assets are being fetched</li>   <li>`preprocessing` - video assets are being processed for compatibility</li>   <li>`rendering` - the asset is being rendered</li>   <li>`saving` - the final asset is being saved to storage</li>   <li>`done` - the asset is ready to be downloaded</li>   <li>`failed` - there was an error rendering the asset</li> </ul>
+            status (str): The status of the render task. <ul>   <li>`queued` - render is queued waiting to be rendered</li>   <li>`fetching` - assets are being fetched</li>   <li>`preprocessing` - video assets are being processed for compatibility</li>   <li>`rendering` - the asset is being rendered</li>   <li>`generating` - AI/media generation is in progress</li>   <li>`saving` - the final asset is being saved to storage</li>   <li>`done` - the asset is ready to be downloaded</li>   <li>`failed` - there was an error rendering the asset</li> </ul>
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -274,9 +283,9 @@ class RenderResponseData(ModelNormal):
             error (str): An error message, only displayed if an error occurred.. [optional]  # noqa: E501
             duration (float): The output video or audio length in seconds.. [optional]  # noqa: E501
             render_time (float): The time taken to render the asset in milliseconds.. [optional]  # noqa: E501
-            url (str): The URL of the final asset. This will only be available if status is done. This is a temporary URL and will be deleted after 24 hours. By default all assets are copied to the Shotstack hosting and CDN destination.. [optional]  # noqa: E501
-            poster (str): The URL of the poster image if requested. This will only be available if status is done.. [optional]  # noqa: E501
-            thumbnail (str): The URL of the thumbnail image if requested. This will only be available if status is done.. [optional]  # noqa: E501
+            url (str): A temporary download link to the final asset. This will only be available if status is done. By default all assets are also copied to the [Shotstack hosting and CDN](https://shotstack.io/docs/guide/serving-assets/hosting/) destination, where they stay until you delete them. Serve the asset to your users from its CDN URL, `https://cdn.shotstack.io/au/{version}/{owner}/{id}.{format}`, not from this link, which expires after 24 hours.. [optional]  # noqa: E501
+            poster (str, none_type): The URL of the poster image if requested. This will only be available if status is done.. [optional]  # noqa: E501
+            thumbnail (str, none_type): The URL of the thumbnail image if requested. This will only be available if status is done.. [optional]  # noqa: E501
             data (Edit): [optional]  # noqa: E501
             created (str): The time the render task was initially queued.. [optional]  # noqa: E501
             updated (str): The time the render status was last updated.. [optional]  # noqa: E501

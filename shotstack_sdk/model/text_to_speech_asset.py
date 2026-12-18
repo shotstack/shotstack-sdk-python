@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    AudioAssetVolume
+    from shotstack_sdk.model.tween import Tween
+    globals()['Tween'] = Tween
 
 
 class TextToSpeechAsset(ModelNormal):
@@ -60,13 +61,13 @@ class TextToSpeechAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;text-to-speech&#39;': 'text-to-speech',
+            'TEXT-TO-SPEECH': "text-to-speech",
         },
         ('effect',): {
-            '&#39;none&#39;': 'none',
-            '&#39;fadeIn&#39;': 'fadeIn',
-            '&#39;fadeOut&#39;': 'fadeOut',
-            '&#39;fadeInFadeOut&#39;': 'fadeInFadeOut',
+            'NONE': "none",
+            'FADEIN': "fadeIn",
+            'FADEOUT': "fadeOut",
+            'FADEINFADEOUT': "fadeInFadeOut",
         },
     }
 
@@ -99,7 +100,7 @@ class TextToSpeechAsset(ModelNormal):
             'language': (str,),  # noqa: E501
             'newscaster': (bool,),  # noqa: E501
             'trim': (float,),  # noqa: E501
-            'volume': (AudioAssetVolume,),  # noqa: E501
+            'volume': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'speed': (float,),  # noqa: E501
             'effect': (str,),  # noqa: E501
         }
@@ -136,7 +137,7 @@ class TextToSpeechAsset(ModelNormal):
             voice (str): The voice to use for the text-to-speech conversion.
 
         Keyword Args:
-            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to 'text-to-speech', must be one of ['text-to-speech', ]  # noqa: E501
+            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to "text-to-speech", must be one of ["text-to-speech", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -170,12 +171,12 @@ class TextToSpeechAsset(ModelNormal):
             language (str): The language code for the text-to-speech conversion.. [optional]  # noqa: E501
             newscaster (bool): Set the voice to newscaster mode.. [optional] if omitted the server will use the default value of False  # noqa: E501
             trim (float): The start trim point of the audio clip, in seconds (defaults to 0). Audio will start from the trim point. The audio will play until the file ends or the Clip length is reached.. [optional]  # noqa: E501
-            volume (AudioAssetVolume): [optional]  # noqa: E501
+            volume (bool, date, datetime, dict, float, int, list, str, none_type): Set the volume of the audio clip. Use a number or an array of [Tween](./#tocs_tween) objects to create custom volume transitions.. [optional]  # noqa: E501
             speed (float): Adjust the playback speed of the audio clip between 0 (paused) and 10 (10x normal speed), where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to adjust the Clip length.. [optional]  # noqa: E501
             effect (str): The effect to apply to the audio asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text-to-speech')
+        type = kwargs.get('type', "text-to-speech")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -232,7 +233,7 @@ class TextToSpeechAsset(ModelNormal):
             voice (str): The voice to use for the text-to-speech conversion.
 
         Keyword Args:
-            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to 'text-to-speech', must be one of ['text-to-speech', ]  # noqa: E501
+            type (str): The type of asset - set to `text-to-speech` for text-to-speech.. defaults to "text-to-speech", must be one of ["text-to-speech", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -266,12 +267,12 @@ class TextToSpeechAsset(ModelNormal):
             language (str): The language code for the text-to-speech conversion.. [optional]  # noqa: E501
             newscaster (bool): Set the voice to newscaster mode.. [optional] if omitted the server will use the default value of False  # noqa: E501
             trim (float): The start trim point of the audio clip, in seconds (defaults to 0). Audio will start from the trim point. The audio will play until the file ends or the Clip length is reached.. [optional]  # noqa: E501
-            volume (AudioAssetVolume): [optional]  # noqa: E501
+            volume (bool, date, datetime, dict, float, int, list, str, none_type): Set the volume of the audio clip. Use a number or an array of [Tween](./#tocs_tween) objects to create custom volume transitions.. [optional]  # noqa: E501
             speed (float): Adjust the playback speed of the audio clip between 0 (paused) and 10 (10x normal speed), where 1 is normal speed (defaults to 1). Adjusting the speed will also adjust the duration of the clip and may require you to adjust the Clip length.. [optional]  # noqa: E501
             effect (str): The effect to apply to the audio asset <ul>   <li>`fadeIn` - fade volume in only</li>   <li>`fadeOut` - fade volume out only</li>   <li>`fadeInFadeOut` - fade volume in and out</li> </ul>. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text-to-speech')
+        type = kwargs.get('type', "text-to-speech")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

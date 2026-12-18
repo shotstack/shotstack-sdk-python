@@ -57,14 +57,14 @@ class TextAlignment(ModelNormal):
 
     allowed_values = {
         ('horizontal',): {
-            '&#39;left&#39;': 'left',
-            '&#39;center&#39;': 'center',
-            '&#39;right&#39;': 'right',
+            'LEFT': "left",
+            'CENTER': "center",
+            'RIGHT': "right",
         },
         ('vertical',): {
-            '&#39;top&#39;': 'top',
-            '&#39;center&#39;': 'center',
-            '&#39;bottom&#39;': 'bottom',
+            'TOP': "top",
+            'CENTER': "center",
+            'BOTTOM': "bottom",
         },
     }
 

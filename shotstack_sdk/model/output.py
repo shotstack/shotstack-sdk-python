@@ -31,11 +31,16 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Destinations
-    Poster
-    Range
-    Size
-    Thumbnail
+    from shotstack_sdk.model.destinations import Destinations
+    from shotstack_sdk.model.poster import Poster
+    from shotstack_sdk.model.range import Range
+    from shotstack_sdk.model.size import Size
+    from shotstack_sdk.model.thumbnail import Thumbnail
+    globals()['Destinations'] = Destinations
+    globals()['Poster'] = Poster
+    globals()['Range'] = Range
+    globals()['Size'] = Size
+    globals()['Thumbnail'] = Thumbnail
 
 
 class Output(ModelNormal):
@@ -64,27 +69,27 @@ class Output(ModelNormal):
 
     allowed_values = {
         ('format',): {
-            '&#39;mp4&#39;': 'mp4',
-            '&#39;gif&#39;': 'gif',
-            '&#39;mp3&#39;': 'mp3',
-            '&#39;jpg&#39;': 'jpg',
-            '&#39;png&#39;': 'png',
-            '&#39;bmp&#39;': 'bmp',
+            'MP4': "mp4",
+            'GIF': "gif",
+            'MP3': "mp3",
+            'JPG': "jpg",
+            'PNG': "png",
+            'BMP': "bmp",
         },
         ('resolution',): {
-            '&#39;preview&#39;': 'preview',
-            '&#39;mobile&#39;': 'mobile',
-            '&#39;sd&#39;': 'sd',
-            '&#39;hd&#39;': 'hd',
-            '&#39;1080&#39;': '1080',
-            '&#39;4k&#39;': '4k',
+            'PREVIEW': "preview",
+            'MOBILE': "mobile",
+            'SD': "sd",
+            'HD': "hd",
+            '1080': "1080",
+            '4K': "4k",
         },
         ('aspect_ratio',): {
-            '&#39;16:9&#39;': '16:9',
-            '&#39;9:16&#39;': '9:16',
-            '&#39;1:1&#39;': '1:1',
-            '&#39;4:5&#39;': '4:5',
-            '&#39;4:3&#39;': '4:3',
+            '16:9': "16:9",
+            '9:16': "9:16",
+            '1:1': "1:1",
+            '4:5': "4:5",
+            '4:3': "4:3",
         },
         ('fps',): {
             '12': 12,
@@ -100,19 +105,19 @@ class Output(ModelNormal):
             '60': 60,
         },
         ('scale_to',): {
-            '&#39;preview&#39;': 'preview',
-            '&#39;mobile&#39;': 'mobile',
-            '&#39;sd&#39;': 'sd',
-            '&#39;hd&#39;': 'hd',
-            '&#39;1080&#39;': '1080',
-            '&#39;4k&#39;': '4k',
+            'PREVIEW': "preview",
+            'MOBILE': "mobile",
+            'SD': "sd",
+            'HD': "hd",
+            '1080': "1080",
+            '4K': "4k",
         },
         ('quality',): {
-            '&#39;verylow&#39;': 'verylow',
-            '&#39;low&#39;': 'low',
-            '&#39;medium&#39;': 'medium',
-            '&#39;high&#39;': 'high',
-            '&#39;veryhigh&#39;': 'veryhigh',
+            'VERYLOW': "verylow",
+            'LOW': "low",
+            'MEDIUM': "medium",
+            'HIGH': "high",
+            'VERYHIGH': "veryhigh",
         },
     }
 
@@ -147,7 +152,7 @@ class Output(ModelNormal):
             'range': (Range,),  # noqa: E501
             'poster': (Poster,),  # noqa: E501
             'thumbnail': (Thumbnail,),  # noqa: E501
-            'destinations': (List[Destinations],),  # noqa: E501
+            'destinations': ([Destinations],),  # noqa: E501
         }
 
     @cached_property
@@ -215,18 +220,18 @@ class Output(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            resolution (str): The preset output resolution of the video or image. For custom sizes use the `size` property. <ul>   <li>`preview` - 512px x 288px @ 15fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @ 25fps</li>   <li>`hd` - 1280px x 720px @ 25fps</li>   <li>`1080` - 1920px x 1080px @ 25fps</li>   <li>`4k` - 3840px x 2160px @ 25fps</li> </ul>. [optional]  # noqa: E501
+            resolution (str): The preset output resolution of the video or image. For custom sizes use the `size` property. Either `resolution` or `size` (with both `width` and `height`) must be specified for all formats except `mp3`. <ul>   <li>`preview` - 512px x 288px @ 12fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @ 25fps</li>   <li>`hd` - 1280px x 720px @ 25fps</li>   <li>`1080` - 1920px x 1080px @ 25fps</li>   <li>`4k` - 3840px x 2160px @ 25fps</li> </ul>. [optional]  # noqa: E501
             aspect_ratio (str): The aspect ratio (shape) of the video or image. Useful for social media output formats. Options are: <ul>   <li>`16:9` (default) - regular landscape/horizontal aspect ratio</li>   <li>`9:16` - vertical/portrait aspect ratio</li>   <li>`1:1` - square aspect ratio</li>   <li>`4:5` - short vertical/portrait aspect ratio</li>   <li>`4:3` - legacy TV aspect ratio</li> </ul>. [optional]  # noqa: E501
             size (Size): [optional]  # noqa: E501
-            fps (float): Override the default frames per second. Useful for when the source footage is recorded at 30fps, i.e. on  mobile devices. Lower frame rates can be used to add cinematic quality (24fps) or to create smaller file size/faster render times or animated gifs (12 or 15fps). Default is 25fps. <ul>   <li>`12` - 12fps</li>   <li>`15` - 15fps</li>   <li>`24` - 24fps</li>   <li>`23.976` - 23.976fps</li>   <li>`25` (default) - 25fps</li>   <li>`29.97` - 29.97fps</li>   <li>`30` - 30fps</li>   <li>`48` - 48fps</li>   <li>`50` - 50fps</li>   <li>`59.94` - 59.94fps</li>   <li>`60` - 60fps</li> </ul>. [optional]  # noqa: E501
-            scale_to (str): Override the resolution and scale the video or image to render at a different size. When using scaleTo the asset should be edited at the resolution dimensions, i.e. use font sizes that look best at HD, then use scaleTo to output the file at SD and the text will be scaled to the correct size. This is useful if you want to create multiple asset sizes. <ul>   <li>`preview` - 512px x 288px @ 15fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @25fps</li>   <li>`hd` - 1280px x 720px @25fps</li>   <li>`1080` - 1920px x 1080px @25fps</li> </ul>. [optional]  # noqa: E501
+            fps (float): Override the default frames per second. Useful for when the source footage is recorded at 30fps, i.e. on  mobile devices. Lower frame rates can be used to add cinematic quality (24fps) or to create smaller file size/faster render times or animated gifs (12 or 15fps). Default is 25fps, or 12fps for the `preview` resolution. <ul>   <li>`12` - 12fps</li>   <li>`15` - 15fps</li>   <li>`24` - 24fps</li>   <li>`23.976` - 23.976fps</li>   <li>`25` (default) - 25fps</li>   <li>`29.97` - 29.97fps</li>   <li>`30` - 30fps</li>   <li>`48` - 48fps</li>   <li>`50` - 50fps</li>   <li>`59.94` - 59.94fps</li>   <li>`60` - 60fps</li> </ul>. [optional]  # noqa: E501
+            scale_to (str): Override the resolution and scale the video or image to render at a different size. When using scaleTo the asset should be edited at the resolution dimensions, i.e. use font sizes that look best at HD, then use scaleTo to output the file at SD and the text will be scaled to the correct size. This is useful if you want to create multiple asset sizes. <ul>   <li>`preview` - 512px x 288px</li>   <li>`mobile` - 640px x 360px</li>   <li>`sd` - 1024px x 576px</li>   <li>`hd` - 1280px x 720px</li>   <li>`1080` - 1920px x 1080px</li> </ul>. [optional]  # noqa: E501
             quality (str): Adjust the output quality of the video, image or audio. Adjusting quality affects  render speed, download speeds and storage requirements due to file size. The default `medium` provides the most optimized choice for all three  factors. <ul>   <li>`verylow` - reduced quality, smallest file size</li>   <li>`low` - slightly reduced quality, smaller file size</li>   <li>`medium` (default) - optimized quality, render speeds and file size</li>   <li>`high` - slightly increased quality, larger file size</li>   <li>`veryhigh` - highest quality, largest file size</li> </ul>. [optional]  # noqa: E501
             repeat (bool): Loop settings for gif files. Set to `true` to loop, `false` to play only once.. [optional]  # noqa: E501
             mute (bool): Mute the audio track of the output video. Set to `true` to mute, `false` to un-mute.. [optional]  # noqa: E501
             range (Range): [optional]  # noqa: E501
             poster (Poster): [optional]  # noqa: E501
             thumbnail (Thumbnail): [optional]  # noqa: E501
-            destinations (List[Destinations]): Specify the storage locations and hosting services to send rendered videos to.. [optional]  # noqa: E501
+            destinations ([Destinations]): Specify the storage locations and hosting services to send rendered videos to.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -312,18 +317,18 @@ class Output(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            resolution (str): The preset output resolution of the video or image. For custom sizes use the `size` property. <ul>   <li>`preview` - 512px x 288px @ 15fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @ 25fps</li>   <li>`hd` - 1280px x 720px @ 25fps</li>   <li>`1080` - 1920px x 1080px @ 25fps</li>   <li>`4k` - 3840px x 2160px @ 25fps</li> </ul>. [optional]  # noqa: E501
+            resolution (str): The preset output resolution of the video or image. For custom sizes use the `size` property. Either `resolution` or `size` (with both `width` and `height`) must be specified for all formats except `mp3`. <ul>   <li>`preview` - 512px x 288px @ 12fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @ 25fps</li>   <li>`hd` - 1280px x 720px @ 25fps</li>   <li>`1080` - 1920px x 1080px @ 25fps</li>   <li>`4k` - 3840px x 2160px @ 25fps</li> </ul>. [optional]  # noqa: E501
             aspect_ratio (str): The aspect ratio (shape) of the video or image. Useful for social media output formats. Options are: <ul>   <li>`16:9` (default) - regular landscape/horizontal aspect ratio</li>   <li>`9:16` - vertical/portrait aspect ratio</li>   <li>`1:1` - square aspect ratio</li>   <li>`4:5` - short vertical/portrait aspect ratio</li>   <li>`4:3` - legacy TV aspect ratio</li> </ul>. [optional]  # noqa: E501
             size (Size): [optional]  # noqa: E501
-            fps (float): Override the default frames per second. Useful for when the source footage is recorded at 30fps, i.e. on  mobile devices. Lower frame rates can be used to add cinematic quality (24fps) or to create smaller file size/faster render times or animated gifs (12 or 15fps). Default is 25fps. <ul>   <li>`12` - 12fps</li>   <li>`15` - 15fps</li>   <li>`24` - 24fps</li>   <li>`23.976` - 23.976fps</li>   <li>`25` (default) - 25fps</li>   <li>`29.97` - 29.97fps</li>   <li>`30` - 30fps</li>   <li>`48` - 48fps</li>   <li>`50` - 50fps</li>   <li>`59.94` - 59.94fps</li>   <li>`60` - 60fps</li> </ul>. [optional]  # noqa: E501
-            scale_to (str): Override the resolution and scale the video or image to render at a different size. When using scaleTo the asset should be edited at the resolution dimensions, i.e. use font sizes that look best at HD, then use scaleTo to output the file at SD and the text will be scaled to the correct size. This is useful if you want to create multiple asset sizes. <ul>   <li>`preview` - 512px x 288px @ 15fps</li>   <li>`mobile` - 640px x 360px @ 25fps</li>   <li>`sd` - 1024px x 576px @25fps</li>   <li>`hd` - 1280px x 720px @25fps</li>   <li>`1080` - 1920px x 1080px @25fps</li> </ul>. [optional]  # noqa: E501
+            fps (float): Override the default frames per second. Useful for when the source footage is recorded at 30fps, i.e. on  mobile devices. Lower frame rates can be used to add cinematic quality (24fps) or to create smaller file size/faster render times or animated gifs (12 or 15fps). Default is 25fps, or 12fps for the `preview` resolution. <ul>   <li>`12` - 12fps</li>   <li>`15` - 15fps</li>   <li>`24` - 24fps</li>   <li>`23.976` - 23.976fps</li>   <li>`25` (default) - 25fps</li>   <li>`29.97` - 29.97fps</li>   <li>`30` - 30fps</li>   <li>`48` - 48fps</li>   <li>`50` - 50fps</li>   <li>`59.94` - 59.94fps</li>   <li>`60` - 60fps</li> </ul>. [optional]  # noqa: E501
+            scale_to (str): Override the resolution and scale the video or image to render at a different size. When using scaleTo the asset should be edited at the resolution dimensions, i.e. use font sizes that look best at HD, then use scaleTo to output the file at SD and the text will be scaled to the correct size. This is useful if you want to create multiple asset sizes. <ul>   <li>`preview` - 512px x 288px</li>   <li>`mobile` - 640px x 360px</li>   <li>`sd` - 1024px x 576px</li>   <li>`hd` - 1280px x 720px</li>   <li>`1080` - 1920px x 1080px</li> </ul>. [optional]  # noqa: E501
             quality (str): Adjust the output quality of the video, image or audio. Adjusting quality affects  render speed, download speeds and storage requirements due to file size. The default `medium` provides the most optimized choice for all three  factors. <ul>   <li>`verylow` - reduced quality, smallest file size</li>   <li>`low` - slightly reduced quality, smaller file size</li>   <li>`medium` (default) - optimized quality, render speeds and file size</li>   <li>`high` - slightly increased quality, larger file size</li>   <li>`veryhigh` - highest quality, largest file size</li> </ul>. [optional]  # noqa: E501
             repeat (bool): Loop settings for gif files. Set to `true` to loop, `false` to play only once.. [optional]  # noqa: E501
             mute (bool): Mute the audio track of the output video. Set to `true` to mute, `false` to un-mute.. [optional]  # noqa: E501
             range (Range): [optional]  # noqa: E501
             poster (Poster): [optional]  # noqa: E501
             thumbnail (Thumbnail): [optional]  # noqa: E501
-            destinations (List[Destinations]): Specify the storage locations and hosting services to send rendered videos to.. [optional]  # noqa: E501
+            destinations ([Destinations]): Specify the storage locations and hosting services to send rendered videos to.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

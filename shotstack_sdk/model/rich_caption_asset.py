@@ -31,16 +31,26 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Border
-    RichCaptionActive
-    RichCaptionAnimation
-    RichCaptionAssetFont
-    RichCaptionAssetPadding
-    RichCaptionAssetStyle
-    RichTextAlignment
-    RichTextBackground
-    RichTextShadow
-    RichTextStroke
+    from shotstack_sdk.model.rich_caption_active import RichCaptionActive
+    from shotstack_sdk.model.rich_caption_animation import RichCaptionAnimation
+    from shotstack_sdk.model.rich_caption_asset_font import RichCaptionAssetFont
+    from shotstack_sdk.model.rich_caption_asset_style import RichCaptionAssetStyle
+    from shotstack_sdk.model.rich_text_alignment import RichTextAlignment
+    from shotstack_sdk.model.rich_text_background import RichTextBackground
+    from shotstack_sdk.model.rich_text_border import RichTextBorder
+    from shotstack_sdk.model.rich_text_padding import RichTextPadding
+    from shotstack_sdk.model.rich_text_shadow import RichTextShadow
+    from shotstack_sdk.model.rich_text_stroke import RichTextStroke
+    globals()['RichCaptionActive'] = RichCaptionActive
+    globals()['RichCaptionAnimation'] = RichCaptionAnimation
+    globals()['RichCaptionAssetFont'] = RichCaptionAssetFont
+    globals()['RichCaptionAssetStyle'] = RichCaptionAssetStyle
+    globals()['RichTextAlignment'] = RichTextAlignment
+    globals()['RichTextBackground'] = RichTextBackground
+    globals()['RichTextBorder'] = RichTextBorder
+    globals()['RichTextPadding'] = RichTextPadding
+    globals()['RichTextShadow'] = RichTextShadow
+    globals()['RichTextStroke'] = RichTextStroke
 
 
 class RichCaptionAsset(ModelNormal):
@@ -69,7 +79,7 @@ class RichCaptionAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;rich-caption&#39;': 'rich-caption',
+            'RICH-CAPTION': "rich-caption",
         },
     }
 
@@ -102,8 +112,8 @@ class RichCaptionAsset(ModelNormal):
             'stroke': (RichTextStroke,),  # noqa: E501
             'shadow': (RichTextShadow,),  # noqa: E501
             'background': (RichTextBackground,),  # noqa: E501
-            'border': (Border,),  # noqa: E501
-            'padding': (RichCaptionAssetPadding,),  # noqa: E501
+            'border': (RichTextBorder,),  # noqa: E501
+            'padding': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'align': (RichTextAlignment,),  # noqa: E501
             'active': (RichCaptionActive,),  # noqa: E501
             'animation': (RichCaptionAnimation,),  # noqa: E501
@@ -140,10 +150,10 @@ class RichCaptionAsset(ModelNormal):
         """RichCaptionAsset - a model defined in OpenAPI
 
         Args:
-            src (str): The URL to an SRT or VTT subtitles file, or an alias reference to auto-generate captions from an audio or video clip. For file URLs, the URL must be publicly accessible or include credentials. For auto-captioning, use the format `alias://clip-name` where clip-name is the alias of an audio, video, or text-to-speech clip.
+            src (str): Source for the caption words. Accepts three formats: (1) the URL to a subtitle file (`.srt`, `.vtt`, `.ttml`, or `.dfxp`) which is parsed directly; (2) the URL to an audio or video media file (`.mp4`, `.mov`, `.webm`, `.mp3`, `.wav`, `.m4a`, `.flac`, `.aac`, `.ogg`, and related formats) which is auto-transcribed; (3) an alias reference in the form `alias://clip-name` where `clip-name` is the alias of another audio, video, or text-to-speech clip in the same timeline — the referenced clip's source is auto-transcribed. For file URLs, the URL must be publicly accessible or include credentials. Content is classified at runtime and unsupported content types (HTML, PDF, images, archives) are rejected with a structured error.
 
         Keyword Args:
-            type (str): The type of asset - set to `rich-caption` for rich captions.. defaults to 'rich-caption', must be one of ['rich-caption', ]  # noqa: E501
+            type (str): The type of asset - set to `rich-caption` for rich captions.. defaults to "rich-caption", must be one of ["rich-caption", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -179,14 +189,14 @@ class RichCaptionAsset(ModelNormal):
             stroke (RichTextStroke): [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
             background (RichTextBackground): [optional]  # noqa: E501
-            border (Border): [optional]  # noqa: E501
-            padding (RichCaptionAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the caption bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             active (RichCaptionActive): [optional]  # noqa: E501
             animation (RichCaptionAnimation): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'rich-caption')
+        type = kwargs.get('type', "rich-caption")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -238,10 +248,10 @@ class RichCaptionAsset(ModelNormal):
         """RichCaptionAsset - a model defined in OpenAPI
 
         Args:
-            src (str): The URL to an SRT or VTT subtitles file, or an alias reference to auto-generate captions from an audio or video clip. For file URLs, the URL must be publicly accessible or include credentials. For auto-captioning, use the format `alias://clip-name` where clip-name is the alias of an audio, video, or text-to-speech clip.
+            src (str): Source for the caption words. Accepts three formats: (1) the URL to a subtitle file (`.srt`, `.vtt`, `.ttml`, or `.dfxp`) which is parsed directly; (2) the URL to an audio or video media file (`.mp4`, `.mov`, `.webm`, `.mp3`, `.wav`, `.m4a`, `.flac`, `.aac`, `.ogg`, and related formats) which is auto-transcribed; (3) an alias reference in the form `alias://clip-name` where `clip-name` is the alias of another audio, video, or text-to-speech clip in the same timeline — the referenced clip's source is auto-transcribed. For file URLs, the URL must be publicly accessible or include credentials. Content is classified at runtime and unsupported content types (HTML, PDF, images, archives) are rejected with a structured error.
 
         Keyword Args:
-            type (str): The type of asset - set to `rich-caption` for rich captions.. defaults to 'rich-caption', must be one of ['rich-caption', ]  # noqa: E501
+            type (str): The type of asset - set to `rich-caption` for rich captions.. defaults to "rich-caption", must be one of ["rich-caption", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -277,14 +287,14 @@ class RichCaptionAsset(ModelNormal):
             stroke (RichTextStroke): [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
             background (RichTextBackground): [optional]  # noqa: E501
-            border (Border): [optional]  # noqa: E501
-            padding (RichCaptionAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the caption bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             active (RichCaptionActive): [optional]  # noqa: E501
             animation (RichCaptionAnimation): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'rich-caption')
+        type = kwargs.get('type', "rich-caption")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

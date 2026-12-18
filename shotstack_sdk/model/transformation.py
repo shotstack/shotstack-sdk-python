@@ -31,9 +31,12 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    FlipTransformation
-    RotateTransformation
-    SkewTransformation
+    from shotstack_sdk.model.flip_transformation import FlipTransformation
+    from shotstack_sdk.model.rotate_transformation import RotateTransformation
+    from shotstack_sdk.model.skew_transformation import SkewTransformation
+    globals()['FlipTransformation'] = FlipTransformation
+    globals()['RotateTransformation'] = RotateTransformation
+    globals()['SkewTransformation'] = SkewTransformation
 
 
 class Transformation(ModelNormal):

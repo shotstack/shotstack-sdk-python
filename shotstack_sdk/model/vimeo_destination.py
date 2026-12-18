@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    VimeoDestinationOptions
+    from shotstack_sdk.model.vimeo_destination_options import VimeoDestinationOptions
+    globals()['VimeoDestinationOptions'] = VimeoDestinationOptions
 
 
 class VimeoDestination(ModelNormal):
@@ -64,7 +65,14 @@ class VimeoDestination(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -107,7 +115,7 @@ class VimeoDestination(ModelNormal):
         Args:
 
         Keyword Args:
-            provider (str): The destination to send video to - set to `vimeo` for Vimeo.. defaults to 'vimeo'  # noqa: E501
+            provider (str): The destination to send video to - set to `vimeo` for Vimeo.. defaults to "vimeo"  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -141,7 +149,7 @@ class VimeoDestination(ModelNormal):
             options (VimeoDestinationOptions): [optional]  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'vimeo')
+        provider = kwargs.get('provider', "vimeo")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -194,7 +202,7 @@ class VimeoDestination(ModelNormal):
         Args:
 
         Keyword Args:
-            provider (str): The destination to send video to - set to `vimeo` for Vimeo.. defaults to 'vimeo'  # noqa: E501
+            provider (str): The destination to send video to - set to `vimeo` for Vimeo.. defaults to "vimeo"  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -228,7 +236,7 @@ class VimeoDestination(ModelNormal):
             options (VimeoDestinationOptions): [optional]  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'vimeo')
+        provider = kwargs.get('provider', "vimeo")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

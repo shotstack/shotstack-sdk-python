@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    QueuedSourceResponseData
+    from shotstack_sdk.model.queued_source_response_data import QueuedSourceResponseData
+    globals()['QueuedSourceResponseData'] = QueuedSourceResponseData
 
 
 class QueuedSourceResponse(ModelNormal):
@@ -64,7 +65,14 @@ class QueuedSourceResponse(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 

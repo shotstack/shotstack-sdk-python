@@ -65,12 +65,18 @@ class TextAssetStroke(ModelNormal):
         },
         ('color',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[A-Fa-f0-9]{6}$/'[1:-1],  # noqa: E501
             },
         },
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
