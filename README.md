@@ -13,6 +13,7 @@ For examples of how to use the SDK to create videos using code checkout the Pyth
 ## Contents <!-- omit in toc -->
 - [Using the Python SDK](#using-the-python-sdk)
     - [Installation](#installation)
+    - [Upgrading from 0.2.x](#upgrading-from-02x)
   - [Video Editing](#video-editing)
     - [Video Editing Example](#video-editing-example)
     - [Status Check Example](#status-check-example)
@@ -89,6 +90,12 @@ For examples of how to use the SDK to create videos using code checkout the Pyth
 pip install shotstack-sdk
 ```
 
+### Upgrading from 0.2.x
+
+The client classes and methods are the same as in 0.2.x, except `CreateApi` and its models: the Create API is no
+longer part of the API definition. 1.x adds models for the features added to the API since, and its version matches the [Shotstack OpenAPI definition](https://github.com/shotstack/oas-api-definition) it is
+generated from.
+
 ## Video Editing
 
 The Shotstack SDK enables programmatic video editing via the Edit API `render` endpoint. Prepare JSON edits using the
@@ -130,8 +137,6 @@ with shotstack.ApiClient(configuration) as api_client:
     track = Track(clips=[video_clip])
 
     timeline = Timeline(tracks=[track])
-
-    timeline['tracks'] = [another_track]
 
     output = Output(
         format = 'mp4',
