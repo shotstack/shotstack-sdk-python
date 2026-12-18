@@ -57,9 +57,9 @@ class DestinationsAnyOfOptions(ModelNormal):
 
     allowed_values = {
         ('privacy_level',): {
-            '&#39;public&#39;': 'public',
-            '&#39;friends&#39;': 'friends',
-            '&#39;private&#39;': 'private',
+            'PUBLIC': "public",
+            'FRIENDS': "friends",
+            'PRIVATE': "private",
         },
     }
 
@@ -69,7 +69,13 @@ class DestinationsAnyOfOptions(ModelNormal):
         },
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -146,7 +152,7 @@ class DestinationsAnyOfOptions(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             title (str): A title for the video that will be displayed on TikTok.. [optional]  # noqa: E501
-            privacy_level (str): The privacy level for the video. Options are: <ul>   <li>`public` - video is visible to everyone</li>   <li>`friends` - video is visible to friends only</li>   <li>`private` - video is only visible to you</li> </ul>. [optional] if omitted the server will use the default value of 'private'  # noqa: E501
+            privacy_level (str): The privacy level for the video. Options are: <ul>   <li>`public` - video is visible to everyone</li>   <li>`friends` - video is visible to friends only</li>   <li>`private` - video is only visible to you</li> </ul>. [optional] if omitted the server will use the default value of "private"  # noqa: E501
             disable_duet (bool): Disable the Duet feature for this video.. [optional] if omitted the server will use the default value of False  # noqa: E501
             disable_stitch (bool): Disable the Stitch feature for this video.. [optional] if omitted the server will use the default value of False  # noqa: E501
             disable_comment (bool): Disable comments on this video.. [optional] if omitted the server will use the default value of False  # noqa: E501
@@ -232,7 +238,7 @@ class DestinationsAnyOfOptions(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             title (str): A title for the video that will be displayed on TikTok.. [optional]  # noqa: E501
-            privacy_level (str): The privacy level for the video. Options are: <ul>   <li>`public` - video is visible to everyone</li>   <li>`friends` - video is visible to friends only</li>   <li>`private` - video is only visible to you</li> </ul>. [optional] if omitted the server will use the default value of 'private'  # noqa: E501
+            privacy_level (str): The privacy level for the video. Options are: <ul>   <li>`public` - video is visible to everyone</li>   <li>`friends` - video is visible to friends only</li>   <li>`private` - video is only visible to you</li> </ul>. [optional] if omitted the server will use the default value of "private"  # noqa: E501
             disable_duet (bool): Disable the Duet feature for this video.. [optional] if omitted the server will use the default value of False  # noqa: E501
             disable_stitch (bool): Disable the Stitch feature for this video.. [optional] if omitted the server will use the default value of False  # noqa: E501
             disable_comment (bool): Disable comments on this video.. [optional] if omitted the server will use the default value of False  # noqa: E501

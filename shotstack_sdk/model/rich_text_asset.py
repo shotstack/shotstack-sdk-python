@@ -31,15 +31,24 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    RichTextAlignment
-    RichTextAnimation
-    RichTextAssetBorder
-    RichTextAssetPadding
-    RichTextBackground
-    RichTextFont
-    RichTextShadow
-    RichTextStroke
-    RichTextStyle
+    from shotstack_sdk.model.rich_text_alignment import RichTextAlignment
+    from shotstack_sdk.model.rich_text_animation import RichTextAnimation
+    from shotstack_sdk.model.rich_text_background import RichTextBackground
+    from shotstack_sdk.model.rich_text_border import RichTextBorder
+    from shotstack_sdk.model.rich_text_font import RichTextFont
+    from shotstack_sdk.model.rich_text_padding import RichTextPadding
+    from shotstack_sdk.model.rich_text_shadow import RichTextShadow
+    from shotstack_sdk.model.rich_text_stroke import RichTextStroke
+    from shotstack_sdk.model.rich_text_style import RichTextStyle
+    globals()['RichTextAlignment'] = RichTextAlignment
+    globals()['RichTextAnimation'] = RichTextAnimation
+    globals()['RichTextBackground'] = RichTextBackground
+    globals()['RichTextBorder'] = RichTextBorder
+    globals()['RichTextFont'] = RichTextFont
+    globals()['RichTextPadding'] = RichTextPadding
+    globals()['RichTextShadow'] = RichTextShadow
+    globals()['RichTextStroke'] = RichTextStroke
+    globals()['RichTextStyle'] = RichTextStyle
 
 
 class RichTextAsset(ModelNormal):
@@ -68,7 +77,7 @@ class RichTextAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;rich-text&#39;': 'rich-text',
+            'RICH-TEXT': "rich-text",
         },
     }
 
@@ -101,8 +110,8 @@ class RichTextAsset(ModelNormal):
             'stroke': (RichTextStroke,),  # noqa: E501
             'shadow': (RichTextShadow,),  # noqa: E501
             'background': (RichTextBackground,),  # noqa: E501
-            'border': (RichTextAssetBorder,),  # noqa: E501
-            'padding': (RichTextAssetPadding,),  # noqa: E501
+            'border': (RichTextBorder,),  # noqa: E501
+            'padding': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'align': (RichTextAlignment,),  # noqa: E501
             'animation': (RichTextAnimation,),  # noqa: E501
         }
@@ -140,7 +149,7 @@ class RichTextAsset(ModelNormal):
             text (str): The text string to display. Maximum 5000 characters.
 
         Keyword Args:
-            type (str): The type of asset - set to `rich-text` for rich text.. defaults to 'rich-text', must be one of ['rich-text', ]  # noqa: E501
+            type (str): The type of asset - set to `rich-text` for rich text.. defaults to "rich-text", must be one of ["rich-text", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -176,13 +185,13 @@ class RichTextAsset(ModelNormal):
             stroke (RichTextStroke): [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
             background (RichTextBackground): [optional]  # noqa: E501
-            border (RichTextAssetBorder): [optional]  # noqa: E501
-            padding (RichTextAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the text bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             animation (RichTextAnimation): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'rich-text')
+        type = kwargs.get('type', "rich-text")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -237,7 +246,7 @@ class RichTextAsset(ModelNormal):
             text (str): The text string to display. Maximum 5000 characters.
 
         Keyword Args:
-            type (str): The type of asset - set to `rich-text` for rich text.. defaults to 'rich-text', must be one of ['rich-text', ]  # noqa: E501
+            type (str): The type of asset - set to `rich-text` for rich text.. defaults to "rich-text", must be one of ["rich-text", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -273,13 +282,13 @@ class RichTextAsset(ModelNormal):
             stroke (RichTextStroke): [optional]  # noqa: E501
             shadow (RichTextShadow): [optional]  # noqa: E501
             background (RichTextBackground): [optional]  # noqa: E501
-            border (RichTextAssetBorder): [optional]  # noqa: E501
-            padding (RichTextAssetPadding): [optional]  # noqa: E501
+            border (RichTextBorder): [optional]  # noqa: E501
+            padding (bool, date, datetime, dict, float, int, list, str, none_type): Padding inside the text bounding box. Can be a single number (applied to all sides) or an object with individual sides.. [optional]  # noqa: E501
             align (RichTextAlignment): [optional]  # noqa: E501
             animation (RichTextAnimation): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'rich-text')
+        type = kwargs.get('type', "rich-text")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

@@ -31,11 +31,16 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    ShapeAssetCircle
-    ShapeAssetFill
-    ShapeAssetLine
-    ShapeAssetRectangle
-    ShapeAssetStroke
+    from shotstack_sdk.model.shape_asset_circle import ShapeAssetCircle
+    from shotstack_sdk.model.shape_asset_fill import ShapeAssetFill
+    from shotstack_sdk.model.shape_asset_line import ShapeAssetLine
+    from shotstack_sdk.model.shape_asset_rectangle import ShapeAssetRectangle
+    from shotstack_sdk.model.shape_asset_stroke import ShapeAssetStroke
+    globals()['ShapeAssetCircle'] = ShapeAssetCircle
+    globals()['ShapeAssetFill'] = ShapeAssetFill
+    globals()['ShapeAssetLine'] = ShapeAssetLine
+    globals()['ShapeAssetRectangle'] = ShapeAssetRectangle
+    globals()['ShapeAssetStroke'] = ShapeAssetStroke
 
 
 class ShapeAsset(ModelNormal):
@@ -64,12 +69,12 @@ class ShapeAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;shape&#39;': 'shape',
+            'SHAPE': "shape",
         },
         ('shape',): {
-            '&#39;rectangle&#39;': 'rectangle',
-            '&#39;circle&#39;': 'circle',
-            '&#39;line&#39;': 'line',
+            'RECTANGLE': "rectangle",
+            'CIRCLE': "circle",
+            'LINE': "line",
         },
     }
 
@@ -134,7 +139,7 @@ class ShapeAsset(ModelNormal):
             shape (str): The shape to display.
 
         Keyword Args:
-            type (str): The type of asset - set to `shape` for shape.. defaults to 'shape', must be one of ['shape', ]  # noqa: E501
+            type (str): The type of asset - set to `shape` for shape.. defaults to "shape", must be one of ["shape", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -174,7 +179,7 @@ class ShapeAsset(ModelNormal):
             line (ShapeAssetLine): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'shape')
+        type = kwargs.get('type', "shape")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -229,7 +234,7 @@ class ShapeAsset(ModelNormal):
             shape (str): The shape to display.
 
         Keyword Args:
-            type (str): The type of asset - set to `shape` for shape.. defaults to 'shape', must be one of ['shape', ]  # noqa: E501
+            type (str): The type of asset - set to `shape` for shape.. defaults to "shape", must be one of ["shape", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -269,7 +274,7 @@ class ShapeAsset(ModelNormal):
             line (ShapeAssetLine): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'shape')
+        type = kwargs.get('type', "shape")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

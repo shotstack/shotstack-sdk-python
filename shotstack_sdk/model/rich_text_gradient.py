@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    RichTextGradientStopsInner
+    from shotstack_sdk.model.rich_text_gradient_stops import RichTextGradientStops
+    globals()['RichTextGradientStops'] = RichTextGradientStops
 
 
 class RichTextGradient(ModelNormal):
@@ -60,8 +61,8 @@ class RichTextGradient(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;linear&#39;': 'linear',
-            '&#39;radial&#39;': 'radial',
+            'LINEAR': "linear",
+            'RADIAL': "radial",
         },
     }
 
@@ -91,7 +92,7 @@ class RichTextGradient(ModelNormal):
         """
         lazy_import()
         return {
-            'stops': (List[RichTextGradientStopsInner],),  # noqa: E501
+            'stops': ([RichTextGradientStops],),  # noqa: E501
             'type': (str,),  # noqa: E501
             'angle': (float,),  # noqa: E501
         }
@@ -118,7 +119,7 @@ class RichTextGradient(ModelNormal):
         """RichTextGradient - a model defined in OpenAPI
 
         Args:
-            stops (List[RichTextGradientStopsInner]): Gradient color stops. Must have at least 2 stops.
+            stops ([RichTextGradientStops]): Gradient color stops. Must have at least 2 stops.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -151,7 +152,7 @@ class RichTextGradient(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            type (str): The type of gradient.. [optional] if omitted the server will use the default value of 'linear'  # noqa: E501
+            type (str): The type of gradient.. [optional] if omitted the server will use the default value of "linear"  # noqa: E501
             angle (float): The angle of the gradient in degrees (for linear gradients). Must be between 0 and 360.. [optional] if omitted the server will use the default value of 0  # noqa: E501
         """
 
@@ -205,7 +206,7 @@ class RichTextGradient(ModelNormal):
         """RichTextGradient - a model defined in OpenAPI
 
         Args:
-            stops (List[RichTextGradientStopsInner]): Gradient color stops. Must have at least 2 stops.
+            stops ([RichTextGradientStops]): Gradient color stops. Must have at least 2 stops.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -238,7 +239,7 @@ class RichTextGradient(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            type (str): The type of gradient.. [optional] if omitted the server will use the default value of 'linear'  # noqa: E501
+            type (str): The type of gradient.. [optional] if omitted the server will use the default value of "linear"  # noqa: E501
             angle (float): The angle of the gradient in degrees (for linear gradients). Must be between 0 and 360.. [optional] if omitted the server will use the default value of 0  # noqa: E501
         """
 

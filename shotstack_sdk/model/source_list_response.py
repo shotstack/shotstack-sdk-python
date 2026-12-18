@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    SourceResponseData
+    from shotstack_sdk.model.source_response_data import SourceResponseData
+    globals()['SourceResponseData'] = SourceResponseData
 
 
 class SourceListResponse(ModelNormal):
@@ -64,7 +65,14 @@ class SourceListResponse(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -80,7 +88,7 @@ class SourceListResponse(ModelNormal):
         """
         lazy_import()
         return {
-            'data': (List[SourceResponseData],),  # noqa: E501
+            'data': ([SourceResponseData],),  # noqa: E501
         }
 
     @cached_property
@@ -103,7 +111,7 @@ class SourceListResponse(ModelNormal):
         """SourceListResponse - a model defined in OpenAPI
 
         Args:
-            data (List[SourceResponseData]): An array of ingested source files.
+            data ([SourceResponseData]): An array of ingested source files.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -188,7 +196,7 @@ class SourceListResponse(ModelNormal):
         """SourceListResponse - a model defined in OpenAPI
 
         Args:
-            data (List[SourceResponseData]): An array of ingested source files.
+            data ([SourceResponseData]): An array of ingested source files.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types

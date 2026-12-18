@@ -57,28 +57,34 @@ class VimeoDestinationPrivacyOptions(ModelNormal):
 
     allowed_values = {
         ('view',): {
-            '&#39;anybody&#39;': 'anybody',
-            '&#39;nobody&#39;': 'nobody',
-            '&#39;contacts&#39;': 'contacts',
-            '&#39;password&#39;': 'password',
-            '&#39;unlisted&#39;': 'unlisted',
+            'ANYBODY': "anybody",
+            'NOBODY': "nobody",
+            'CONTACTS': "contacts",
+            'PASSWORD': "password",
+            'UNLISTED': "unlisted",
         },
         ('embed',): {
-            '&#39;public&#39;': 'public',
-            '&#39;private&#39;': 'private',
-            '&#39;whitelist&#39;': 'whitelist',
+            'PUBLIC': "public",
+            'PRIVATE': "private",
+            'WHITELIST': "whitelist",
         },
         ('comments',): {
-            '&#39;anybody&#39;': 'anybody',
-            '&#39;nobody&#39;': 'nobody',
-            '&#39;contacts&#39;': 'contacts',
+            'ANYBODY': "anybody",
+            'NOBODY': "nobody",
+            'CONTACTS': "contacts",
         },
     }
 
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 

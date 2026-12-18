@@ -57,7 +57,7 @@ class SvgAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;svg&#39;': 'svg',
+            'SVG': "svg",
         },
     }
 
@@ -111,7 +111,7 @@ class SvgAsset(ModelNormal):
             src (str): Raw SVG markup string. The SVG must contain valid SVG elements. The shape, fill, stroke, dimensions and opacity are automatically extracted from the SVG content. 
 
         Keyword Args:
-            type (str): The asset type - set to `svg` for SVG assets.. defaults to 'svg', must be one of ['svg', ]  # noqa: E501
+            type (str): The asset type - set to `svg` for SVG assets.. defaults to "svg", must be one of ["svg", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -144,7 +144,7 @@ class SvgAsset(ModelNormal):
                                 _visited_composed_classes = (Animal,)
         """
 
-        type = kwargs.get('type', 'svg')
+        type = kwargs.get('type', "svg")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -199,7 +199,7 @@ class SvgAsset(ModelNormal):
             src (str): Raw SVG markup string. The SVG must contain valid SVG elements. The shape, fill, stroke, dimensions and opacity are automatically extracted from the SVG content. 
 
         Keyword Args:
-            type (str): The asset type - set to `svg` for SVG assets.. defaults to 'svg', must be one of ['svg', ]  # noqa: E501
+            type (str): The asset type - set to `svg` for SVG assets.. defaults to "svg", must be one of ["svg", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -232,7 +232,7 @@ class SvgAsset(ModelNormal):
                                 _visited_composed_classes = (Animal,)
         """
 
-        type = kwargs.get('type', 'svg')
+        type = kwargs.get('type', "svg")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

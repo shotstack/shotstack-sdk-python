@@ -57,7 +57,7 @@ class TextAssetAnimation(ModelNormal):
 
     allowed_values = {
         ('preset',): {
-            '&#39;typewriter&#39;': 'typewriter',
+            'TYPEWRITER': "typewriter",
         },
     }
 
@@ -68,7 +68,13 @@ class TextAssetAnimation(ModelNormal):
         },
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -104,13 +110,13 @@ class TextAssetAnimation(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, preset, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, *args, **kwargs):  # noqa: E501
         """TextAssetAnimation - a model defined in OpenAPI
 
         Args:
-            preset (str): The animation preset to apply. <ul>   <li>`typewriter` - typewriter effect where characters appear one at a time</li> </ul>
 
         Keyword Args:
+            preset (str): The animation preset to apply. <ul>   <li>`typewriter` - typewriter effect where characters appear one at a time</li> </ul>. defaults to "typewriter", must be one of ["typewriter", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -144,6 +150,7 @@ class TextAssetAnimation(ModelNormal):
             duration (float): The duration of the animation in seconds.. [optional]  # noqa: E501
         """
 
+        preset = kwargs.get('preset', "typewriter")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -190,13 +197,13 @@ class TextAssetAnimation(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, preset, *args, **kwargs):  # noqa: E501
+    def __init__(self, *args, **kwargs):  # noqa: E501
         """TextAssetAnimation - a model defined in OpenAPI
 
         Args:
-            preset (str): The animation preset to apply. <ul>   <li>`typewriter` - typewriter effect where characters appear one at a time</li> </ul>
 
         Keyword Args:
+            preset (str): The animation preset to apply. <ul>   <li>`typewriter` - typewriter effect where characters appear one at a time</li> </ul>. defaults to "typewriter", must be one of ["typewriter", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -230,6 +237,7 @@ class TextAssetAnimation(ModelNormal):
             duration (float): The duration of the animation in seconds.. [optional]  # noqa: E501
         """
 
+        preset = kwargs.get('preset', "typewriter")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

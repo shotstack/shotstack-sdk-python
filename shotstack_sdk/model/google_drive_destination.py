@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    GoogleDriveDestinationOptions
+    from shotstack_sdk.model.google_drive_destination_options import GoogleDriveDestinationOptions
+    globals()['GoogleDriveDestinationOptions'] = GoogleDriveDestinationOptions
 
 
 class GoogleDriveDestination(ModelNormal):
@@ -64,7 +65,14 @@ class GoogleDriveDestination(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -101,14 +109,13 @@ class GoogleDriveDestination(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, options, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, *args, **kwargs):  # noqa: E501
         """GoogleDriveDestination - a model defined in OpenAPI
 
         Args:
-            options (GoogleDriveDestinationOptions):
 
         Keyword Args:
-            provider (str): The destination to send assets to - set to `google-drive` for Google Drive.. defaults to 'google-drive'  # noqa: E501
+            provider (str): The destination to send assets to - set to `google-drive` for Google Drive.. defaults to "google-drive"  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -139,9 +146,10 @@ class GoogleDriveDestination(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            options (GoogleDriveDestinationOptions): [optional]  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'google-drive')
+        provider = kwargs.get('provider', "google-drive")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -168,7 +176,6 @@ class GoogleDriveDestination(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.provider = provider
-        self.options = options
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -189,14 +196,13 @@ class GoogleDriveDestination(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, options, *args, **kwargs):  # noqa: E501
+    def __init__(self, *args, **kwargs):  # noqa: E501
         """GoogleDriveDestination - a model defined in OpenAPI
 
         Args:
-            options (GoogleDriveDestinationOptions):
 
         Keyword Args:
-            provider (str): The destination to send assets to - set to `google-drive` for Google Drive.. defaults to 'google-drive'  # noqa: E501
+            provider (str): The destination to send assets to - set to `google-drive` for Google Drive.. defaults to "google-drive"  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -227,9 +233,10 @@ class GoogleDriveDestination(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
+            options (GoogleDriveDestinationOptions): [optional]  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'google-drive')
+        provider = kwargs.get('provider', "google-drive")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -254,7 +261,6 @@ class GoogleDriveDestination(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.provider = provider
-        self.options = options
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

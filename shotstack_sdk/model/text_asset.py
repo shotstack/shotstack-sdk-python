@@ -31,11 +31,16 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    TextAlignment
-    TextAssetAnimation
-    TextAssetStroke
-    TextBackground
-    TextFont
+    from shotstack_sdk.model.text_alignment import TextAlignment
+    from shotstack_sdk.model.text_asset_animation import TextAssetAnimation
+    from shotstack_sdk.model.text_asset_stroke import TextAssetStroke
+    from shotstack_sdk.model.text_background import TextBackground
+    from shotstack_sdk.model.text_font import TextFont
+    globals()['TextAlignment'] = TextAlignment
+    globals()['TextAssetAnimation'] = TextAssetAnimation
+    globals()['TextAssetStroke'] = TextAssetStroke
+    globals()['TextBackground'] = TextBackground
+    globals()['TextFont'] = TextFont
 
 
 class TextAsset(ModelNormal):
@@ -64,7 +69,7 @@ class TextAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;text&#39;': 'text',
+            'TEXT': "text",
         },
     }
 
@@ -131,7 +136,7 @@ class TextAsset(ModelNormal):
             text (str): The text string to display.
 
         Keyword Args:
-            type (str): The type of asset - set to `text` for text.. defaults to 'text', must be one of ['text', ]  # noqa: E501
+            type (str): The type of asset - set to `text` for text.. defaults to "text", must be one of ["text", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -172,7 +177,7 @@ class TextAsset(ModelNormal):
             ellipsis (str): The string to display when text overflows its bounding box. Set to an ellipsis character or custom string to indicate truncated text.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text')
+        type = kwargs.get('type', "text")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -227,7 +232,7 @@ class TextAsset(ModelNormal):
             text (str): The text string to display.
 
         Keyword Args:
-            type (str): The type of asset - set to `text` for text.. defaults to 'text', must be one of ['text', ]  # noqa: E501
+            type (str): The type of asset - set to `text` for text.. defaults to "text", must be one of ["text", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -268,7 +273,7 @@ class TextAsset(ModelNormal):
             ellipsis (str): The string to display when text overflows its bounding box. Set to an ellipsis character or custom string to indicate truncated text.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text')
+        type = kwargs.get('type', "text")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

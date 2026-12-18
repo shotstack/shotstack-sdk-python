@@ -61,7 +61,7 @@ class ChromaKey(ModelNormal):
     validations = {
         ('color',): {
             'regex': {
-                'pattern': r'',  # noqa: E501
+                'pattern': r'/^#[0-9a-fA-F]{6}$/'[1:-1],  # noqa: E501
             },
         },
         ('threshold',): {

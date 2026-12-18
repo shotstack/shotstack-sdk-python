@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    TransferResponseData
+    from shotstack_sdk.model.transfer_response_data import TransferResponseData
+    globals()['TransferResponseData'] = TransferResponseData
 
 
 class TransferResponse(ModelNormal):
@@ -64,7 +65,14 @@ class TransferResponse(ModelNormal):
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        lazy_import()
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 

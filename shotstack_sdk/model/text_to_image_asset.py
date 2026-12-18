@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Crop
+    from shotstack_sdk.model.crop import Crop
+    globals()['Crop'] = Crop
 
 
 class TextToImageAsset(ModelNormal):
@@ -60,7 +61,7 @@ class TextToImageAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;text-to-image&#39;': 'text-to-image',
+            'TEXT-TO-IMAGE': "text-to-image",
         },
     }
 
@@ -117,7 +118,7 @@ class TextToImageAsset(ModelNormal):
             prompt (str): The text prompt to generate an image from.
 
         Keyword Args:
-            type (str): The type of asset to generate - set to `text-to-image` for text-to-image.. defaults to 'text-to-image', must be one of ['text-to-image', ]  # noqa: E501
+            type (str): The type of asset to generate - set to `text-to-image` for text-to-image.. defaults to "text-to-image", must be one of ["text-to-image", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -153,7 +154,7 @@ class TextToImageAsset(ModelNormal):
             crop (Crop): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text-to-image')
+        type = kwargs.get('type', "text-to-image")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -208,7 +209,7 @@ class TextToImageAsset(ModelNormal):
             prompt (str): The text prompt to generate an image from.
 
         Keyword Args:
-            type (str): The type of asset to generate - set to `text-to-image` for text-to-image.. defaults to 'text-to-image', must be one of ['text-to-image', ]  # noqa: E501
+            type (str): The type of asset to generate - set to `text-to-image` for text-to-image.. defaults to "text-to-image", must be one of ["text-to-image", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -244,7 +245,7 @@ class TextToImageAsset(ModelNormal):
             crop (Crop): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'text-to-image')
+        type = kwargs.get('type', "text-to-image")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

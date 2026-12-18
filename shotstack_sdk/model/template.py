@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Edit
+    from shotstack_sdk.model.edit import Edit
+    globals()['Edit'] = Edit
 
 
 class Template(ModelNormal):

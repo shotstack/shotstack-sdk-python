@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    Crop
+    from shotstack_sdk.model.crop import Crop
+    globals()['Crop'] = Crop
 
 
 class ImageToVideoAsset(ModelNormal):
@@ -60,16 +61,16 @@ class ImageToVideoAsset(ModelNormal):
 
     allowed_values = {
         ('type',): {
-            '&#39;image-to-video&#39;': 'image-to-video',
+            'IMAGE-TO-VIDEO': "image-to-video",
         },
         ('aspect_ratio',): {
-            '&#39;1:1&#39;': '1:1',
-            '&#39;4:3&#39;': '4:3',
-            '&#39;16:9&#39;': '16:9',
-            '&#39;9:16&#39;': '9:16',
-            '&#39;3:4&#39;': '3:4',
-            '&#39;21:9&#39;': '21:9',
-            '&#39;9:21&#39;': '9:21',
+            '1:1': "1:1",
+            '4:3': "4:3",
+            '16:9': "16:9",
+            '9:16': "9:16",
+            '3:4': "3:4",
+            '21:9': "21:9",
+            '9:21': "9:21",
         },
     }
 
@@ -135,7 +136,7 @@ class ImageToVideoAsset(ModelNormal):
             src (str): The image source URL. The URL must be publicly accessible or include credentials.
 
         Keyword Args:
-            type (str): The type of asset to generate - set to `image-to-video` for image-to-video.. defaults to 'image-to-video', must be one of ['image-to-video', ]  # noqa: E501
+            type (str): The type of asset to generate - set to `image-to-video` for image-to-video.. defaults to "image-to-video", must be one of ["image-to-video", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -172,7 +173,7 @@ class ImageToVideoAsset(ModelNormal):
             crop (Crop): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'image-to-video')
+        type = kwargs.get('type', "image-to-video")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -227,7 +228,7 @@ class ImageToVideoAsset(ModelNormal):
             src (str): The image source URL. The URL must be publicly accessible or include credentials.
 
         Keyword Args:
-            type (str): The type of asset to generate - set to `image-to-video` for image-to-video.. defaults to 'image-to-video', must be one of ['image-to-video', ]  # noqa: E501
+            type (str): The type of asset to generate - set to `image-to-video` for image-to-video.. defaults to "image-to-video", must be one of ["image-to-video", ]  # noqa: E501
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -264,7 +265,7 @@ class ImageToVideoAsset(ModelNormal):
             crop (Crop): [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', 'image-to-video')
+        type = kwargs.get('type', "image-to-video")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())

@@ -31,16 +31,26 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    DestinationsAnyOf
-    DestinationsAnyOf1
-    DestinationsAnyOf2
-    DestinationsAnyOf2Options
-    GoogleCloudStorageDestination
-    GoogleDriveDestination
-    MuxDestination
-    S3Destination
-    ShotstackDestination
-    VimeoDestination
+    from shotstack_sdk.model.destinations_any_of import DestinationsAnyOf
+    from shotstack_sdk.model.destinations_any_of1 import DestinationsAnyOf1
+    from shotstack_sdk.model.destinations_any_of2 import DestinationsAnyOf2
+    from shotstack_sdk.model.google_cloud_storage_destination import GoogleCloudStorageDestination
+    from shotstack_sdk.model.google_drive_destination import GoogleDriveDestination
+    from shotstack_sdk.model.mux_destination import MuxDestination
+    from shotstack_sdk.model.s3_destination import S3Destination
+    from shotstack_sdk.model.shotstack_destination import ShotstackDestination
+    from shotstack_sdk.model.vimeo_destination import VimeoDestination
+    from shotstack_sdk.model.youtube_destination import YoutubeDestination
+    globals()['DestinationsAnyOf'] = DestinationsAnyOf
+    globals()['DestinationsAnyOf1'] = DestinationsAnyOf1
+    globals()['DestinationsAnyOf2'] = DestinationsAnyOf2
+    globals()['GoogleCloudStorageDestination'] = GoogleCloudStorageDestination
+    globals()['GoogleDriveDestination'] = GoogleDriveDestination
+    globals()['MuxDestination'] = MuxDestination
+    globals()['S3Destination'] = S3Destination
+    globals()['ShotstackDestination'] = ShotstackDestination
+    globals()['VimeoDestination'] = VimeoDestination
+    globals()['YoutubeDestination'] = YoutubeDestination
 
 
 class Destinations(ModelComposed):
@@ -89,9 +99,9 @@ class Destinations(ModelComposed):
         """
         lazy_import()
         return {
-            'provider': (str,),  # noqa: E501
-            'options': (DestinationsAnyOf2Options,),  # noqa: E501
             'exclude': (bool,),  # noqa: E501
+            'options': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'provider': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -107,15 +117,16 @@ class Destinations(ModelComposed):
             'S3Destination': S3Destination,
             'ShotstackDestination': ShotstackDestination,
             'VimeoDestination': VimeoDestination,
+            'YoutubeDestination': YoutubeDestination,
         }
         if not val:
             return None
         return {'destinations': val}
 
     attribute_map = {
-        'provider': 'provider',  # noqa: E501
-        'options': 'options',  # noqa: E501
         'exclude': 'exclude',  # noqa: E501
+        'options': 'options',  # noqa: E501
+        'provider': 'provider',  # noqa: E501
     }
 
     read_only_vars = {
@@ -127,8 +138,6 @@ class Destinations(ModelComposed):
         """Destinations - a model defined in OpenAPI
 
         Keyword Args:
-            provider (str): The destination to send assets to - set to `azure-blob-storage` for Azure Blob Storage.. defaults to 'azure-blob-storage'  # noqa: E501
-            options (DestinationsAnyOf2Options):
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -159,10 +168,11 @@ class Destinations(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            exclude (bool): Set to `true` to [opt-out](https://shotstack.io/docs/guide/serving-assets/self-host/) from the Shotstack hosting and CDN service. All files must be downloaded within 24 hours of rendering.. [optional]  # noqa: E501
+            exclude (bool): Set to `true` to [opt-out](https://shotstack.io/docs/guide/serving-assets/self-host/) from the Shotstack hosting and CDN service. By default files are hosted and stay until you delete them. If you opt out, the file is not hosted and must be downloaded from the render status `url` within 24 hours of rendering.. [optional]  # noqa: E501
+            options (bool, date, datetime, dict, float, int, list, str, none_type): Additional Azure Blob Storage configuration options.. [optional]  # noqa: E501
+            provider (str): The destination to send assets to - set to `azure-blob-storage` for Azure Blob Storage.. [optional] if omitted the server will use the default value of "azure-blob-storage"  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'azure-blob-storage')
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -230,8 +240,6 @@ class Destinations(ModelComposed):
         """Destinations - a model defined in OpenAPI
 
         Keyword Args:
-            provider (str): The destination to send assets to - set to `azure-blob-storage` for Azure Blob Storage.. defaults to 'azure-blob-storage'  # noqa: E501
-            options (DestinationsAnyOf2Options):
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -262,10 +270,11 @@ class Destinations(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            exclude (bool): Set to `true` to [opt-out](https://shotstack.io/docs/guide/serving-assets/self-host/) from the Shotstack hosting and CDN service. All files must be downloaded within 24 hours of rendering.. [optional]  # noqa: E501
+            exclude (bool): Set to `true` to [opt-out](https://shotstack.io/docs/guide/serving-assets/self-host/) from the Shotstack hosting and CDN service. By default files are hosted and stay until you delete them. If you opt out, the file is not hosted and must be downloaded from the render status `url` within 24 hours of rendering.. [optional]  # noqa: E501
+            options (bool, date, datetime, dict, float, int, list, str, none_type): Additional Azure Blob Storage configuration options.. [optional]  # noqa: E501
+            provider (str): The destination to send assets to - set to `azure-blob-storage` for Azure Blob Storage.. [optional] if omitted the server will use the default value of "azure-blob-storage"  # noqa: E501
         """
 
-        provider = kwargs.get('provider', 'azure-blob-storage')
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -336,6 +345,7 @@ class Destinations(ModelComposed):
               S3Destination,
               ShotstackDestination,
               VimeoDestination,
+              YoutubeDestination,
           ],
           'allOf': [
           ],

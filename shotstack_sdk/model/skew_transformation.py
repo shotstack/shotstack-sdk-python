@@ -31,8 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    SkewTransformationX
-    SkewTransformationY
+    from shotstack_sdk.model.tween import Tween
+    globals()['Tween'] = Tween
 
 
 class SkewTransformation(ModelNormal):
@@ -81,8 +81,8 @@ class SkewTransformation(ModelNormal):
         """
         lazy_import()
         return {
-            'x': (SkewTransformationX,),  # noqa: E501
-            'y': (SkewTransformationY,),  # noqa: E501
+            'x': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'y': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -136,8 +136,8 @@ class SkewTransformation(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            x (SkewTransformationX): [optional]  # noqa: E501
-            y (SkewTransformationY): [optional]  # noqa: E501
+            x (bool, date, datetime, dict, float, int, list, str, none_type): Skew the clip along it's x axis.. [optional]  # noqa: E501
+            y (bool, date, datetime, dict, float, int, list, str, none_type): Skew the clip along it's y axis.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -219,8 +219,8 @@ class SkewTransformation(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            x (SkewTransformationX): [optional]  # noqa: E501
-            y (SkewTransformationY): [optional]  # noqa: E501
+            x (bool, date, datetime, dict, float, int, list, str, none_type): Skew the clip along it's x axis.. [optional]  # noqa: E501
+            y (bool, date, datetime, dict, float, int, list, str, none_type): Skew the clip along it's y axis.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

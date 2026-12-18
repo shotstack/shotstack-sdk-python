@@ -31,7 +31,8 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
-    RichTextGradient
+    from shotstack_sdk.model.rich_text_gradient import RichTextGradient
+    globals()['RichTextGradient'] = RichTextGradient
 
 
 class RichTextStyle(ModelNormal):
@@ -60,15 +61,15 @@ class RichTextStyle(ModelNormal):
 
     allowed_values = {
         ('text_transform',): {
-            '&#39;none&#39;': 'none',
-            '&#39;uppercase&#39;': 'uppercase',
-            '&#39;lowercase&#39;': 'lowercase',
-            '&#39;capitalize&#39;': 'capitalize',
+            'NONE': "none",
+            'UPPERCASE': "uppercase",
+            'LOWERCASE': "lowercase",
+            'CAPITALIZE': "capitalize",
         },
         ('text_decoration',): {
-            '&#39;none&#39;': 'none',
-            '&#39;underline&#39;': 'underline',
-            '&#39;line-through&#39;': 'line-through',
+            'NONE': "none",
+            'UNDERLINE': "underline",
+            'LINE-THROUGH': "line-through",
         },
     }
 
@@ -164,8 +165,8 @@ class RichTextStyle(ModelNormal):
             letter_spacing (float): Additional spacing between letters in pixels. Can be negative for tighter spacing.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             word_spacing (float): Additional spacing between words in pixels. A value of 0 uses the font's natural space width.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             line_height (float): The line height as a multiplier of the font size. Must be between 0 and 10.. [optional] if omitted the server will use the default value of 1.2  # noqa: E501
-            text_transform (str): Text transformation to apply.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
-            text_decoration (str): Text decoration to apply.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
+            text_transform (str): Text transformation to apply.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
+            text_decoration (str): Text decoration to apply.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
             gradient (RichTextGradient): [optional]  # noqa: E501
         """
 
@@ -251,8 +252,8 @@ class RichTextStyle(ModelNormal):
             letter_spacing (float): Additional spacing between letters in pixels. Can be negative for tighter spacing.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             word_spacing (float): Additional spacing between words in pixels. A value of 0 uses the font's natural space width.. [optional] if omitted the server will use the default value of 0  # noqa: E501
             line_height (float): The line height as a multiplier of the font size. Must be between 0 and 10.. [optional] if omitted the server will use the default value of 1.2  # noqa: E501
-            text_transform (str): Text transformation to apply.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
-            text_decoration (str): Text decoration to apply.. [optional] if omitted the server will use the default value of 'none'  # noqa: E501
+            text_transform (str): Text transformation to apply.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
+            text_decoration (str): Text decoration to apply.. [optional] if omitted the server will use the default value of "none"  # noqa: E501
             gradient (RichTextGradient): [optional]  # noqa: E501
         """
 

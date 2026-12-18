@@ -57,17 +57,23 @@ class AssetResponseAttributes(ModelNormal):
 
     allowed_values = {
         ('status',): {
-            '&#39;importing&#39;': 'importing',
-            '&#39;ready&#39;': 'ready',
-            '&#39;failed&#39;': 'failed',
-            '&#39;deleted&#39;': 'deleted',
+            'IMPORTING': "importing",
+            'READY': "ready",
+            'FAILED': "failed",
+            'DELETED': "deleted",
         },
     }
 
     validations = {
     }
 
-    additional_properties_type = None
+    @cached_property
+    def additional_properties_type():
+        """
+        This must be a method because a model may have properties that are
+        of type self, this must run after the class is loaded
+        """
+        return (bool, date, datetime, dict, float, int, list, str, none_type,)  # noqa: E501
 
     _nullable = False
 
@@ -160,7 +166,7 @@ class AssetResponseAttributes(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             region (str): The region the asset is hosted, currently only `au` (Australia).. [optional]  # noqa: E501
             render_id (str): The original render id that created the asset in UUID format. Multiple assets can share the same render id.. [optional]  # noqa: E501
-            provider_id (str): The third party id of an asset transferred to an external provider, i.e. Mux, YouTube or S3. If the provider is Shotstack, the providerID is the same as the asset id.. [optional]  # noqa: E501
+            provider_id (str): The third party id of an asset transferred to an external provider, such as Vimeo or S3. If the provider is Shotstack, the providerID is the same as the asset id.. [optional]  # noqa: E501
             filename (str): The asset file name.. [optional]  # noqa: E501
             url (str): The asset file name.. [optional]  # noqa: E501
             created (str): The time the asset was created.. [optional]  # noqa: E501
@@ -256,7 +262,7 @@ class AssetResponseAttributes(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             region (str): The region the asset is hosted, currently only `au` (Australia).. [optional]  # noqa: E501
             render_id (str): The original render id that created the asset in UUID format. Multiple assets can share the same render id.. [optional]  # noqa: E501
-            provider_id (str): The third party id of an asset transferred to an external provider, i.e. Mux, YouTube or S3. If the provider is Shotstack, the providerID is the same as the asset id.. [optional]  # noqa: E501
+            provider_id (str): The third party id of an asset transferred to an external provider, such as Vimeo or S3. If the provider is Shotstack, the providerID is the same as the asset id.. [optional]  # noqa: E501
             filename (str): The asset file name.. [optional]  # noqa: E501
             url (str): The asset file name.. [optional]  # noqa: E501
             created (str): The time the asset was created.. [optional]  # noqa: E501
