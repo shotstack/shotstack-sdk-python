@@ -31,6 +31,7 @@ from shotstack_sdk.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from shotstack_sdk.model.adjustment_asset import AdjustmentAsset
     from shotstack_sdk.model.audio_asset import AudioAsset
     from shotstack_sdk.model.caption_asset import CaptionAsset
     from shotstack_sdk.model.caption_margin import CaptionMargin
@@ -67,6 +68,7 @@ def lazy_import():
     from shotstack_sdk.model.title_asset import TitleAsset
     from shotstack_sdk.model.tween import Tween
     from shotstack_sdk.model.video_asset import VideoAsset
+    globals()['AdjustmentAsset'] = AdjustmentAsset
     globals()['AudioAsset'] = AudioAsset
     globals()['CaptionAsset'] = CaptionAsset
     globals()['CaptionMargin'] = CaptionMargin
@@ -281,6 +283,7 @@ class Asset(ModelComposed):
     def discriminator():
         lazy_import()
         val = {
+            'AdjustmentAsset': AdjustmentAsset,
             'AudioAsset': AudioAsset,
             'CaptionAsset': CaptionAsset,
             'Html5Asset': Html5Asset,
@@ -297,6 +300,7 @@ class Asset(ModelComposed):
             'TextToSpeechAsset': TextToSpeechAsset,
             'TitleAsset': TitleAsset,
             'VideoAsset': VideoAsset,
+            'adjustment': AdjustmentAsset,
             'audio': AudioAsset,
             'caption': CaptionAsset,
             'html': HtmlAsset,
@@ -669,6 +673,7 @@ class Asset(ModelComposed):
           'allOf': [
           ],
           'oneOf': [
+              AdjustmentAsset,
               AudioAsset,
               CaptionAsset,
               Html5Asset,

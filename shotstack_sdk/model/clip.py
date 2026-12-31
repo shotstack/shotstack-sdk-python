@@ -118,6 +118,21 @@ class Clip(ModelNormal):
             'MUTED': "muted",
             'NEGATIVE': "negative",
         },
+        ('blend_mode',): {
+            'NORMAL': "normal",
+            'MULTIPLY': "multiply",
+            'SCREEN': "screen",
+            'OVERLAY': "overlay",
+            'DARKEN': "darken",
+            'LIGHTEN': "lighten",
+            'COLOR-DODGE': "color-dodge",
+            'COLOR-BURN': "color-burn",
+            'HARD-LIGHT': "hard-light",
+            'SOFT-LIGHT': "soft-light",
+            'DIFFERENCE': "difference",
+            'EXCLUSION': "exclusion",
+            'PLUS-LIGHTER': "plus-lighter",
+        },
     }
 
     validations = {
@@ -166,6 +181,7 @@ class Clip(ModelNormal):
             'effect': (str,),  # noqa: E501
             'filter': (str,),  # noqa: E501
             'filters': ([Filter],),  # noqa: E501
+            'blend_mode': (str,),  # noqa: E501
             'opacity': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'transform': (Transformation,),  # noqa: E501
             'alias': (str,),  # noqa: E501
@@ -191,6 +207,7 @@ class Clip(ModelNormal):
         'effect': 'effect',  # noqa: E501
         'filter': 'filter',  # noqa: E501
         'filters': 'filters',  # noqa: E501
+        'blend_mode': 'blendMode',  # noqa: E501
         'opacity': 'opacity',  # noqa: E501
         'transform': 'transform',  # noqa: E501
         'alias': 'alias',  # noqa: E501
@@ -253,6 +270,7 @@ class Clip(ModelNormal):
             effect (str): A motion effect to apply to the Clip. <ul>   <li>`zoomIn` - slow zoom in</li>   <li>`zoomOut` - slow zoom out</li>   <li>`slideLeft` - slow slide (pan) left</li>   <li>`slideRight` - slow slide (pan) right</li>   <li>`slideUp` - slow slide (pan) up</li>   <li>`slideDown` - slow slide (pan) down</li> </ul> The motion effect speed can also be controlled by appending `Fast` or `Slow` to the effect, e.g. `zoomInFast` or `slideRightSlow`.. [optional]  # noqa: E501
             filter (str): A filter effect to apply to the Clip. <ul>   <li>`none` - no filter applied</li>   <li>`blur` - blur the scene</li>   <li>`boost` - boost contrast and saturation</li>   <li>`contrast` - increase contrast</li>   <li>`darken` - darken the scene</li>   <li>`greyscale` - remove colour</li>   <li>`lighten` - lighten the scene</li>   <li>`muted` - reduce saturation and contrast</li>   <li>`negative` - negative colors</li> </ul>. [optional]  # noqa: E501
             filters ([Filter]): A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it.. [optional]  # noqa: E501
+            blend_mode (str): **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul>   <li>`normal` <b>(default)</b> - cover what is below</li>   <li>`multiply` - darken, so white disappears</li>   <li>`screen` - lighten, so black disappears</li>   <li>`overlay` - multiply the dark areas and screen the light areas</li>   <li>`darken` - keep the darker color</li>   <li>`lighten` - keep the lighter color</li>   <li>`color-dodge` - brighten what is below to reflect the Clip</li>   <li>`color-burn` - darken what is below to reflect the Clip</li>   <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li>   <li>`soft-light` - a softer `hard-light`</li>   <li>`difference` - subtract the darker color from the lighter one</li>   <li>`exclusion` - like `difference` with less contrast</li>   <li>`plus-lighter` - add the colors together</li> </ul>. [optional]  # noqa: E501
             opacity (bool, date, datetime, dict, float, int, list, str, none_type): Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.. [optional]  # noqa: E501
             transform (Transformation): [optional]  # noqa: E501
             alias (str): A unique identifier for this clip that can be used to reference it from other clips using the `alias://` protocol in asset sources. This is useful for features like auto-captioning where a caption asset needs to reference the audio from another clip.. [optional]  # noqa: E501
@@ -356,6 +374,7 @@ class Clip(ModelNormal):
             effect (str): A motion effect to apply to the Clip. <ul>   <li>`zoomIn` - slow zoom in</li>   <li>`zoomOut` - slow zoom out</li>   <li>`slideLeft` - slow slide (pan) left</li>   <li>`slideRight` - slow slide (pan) right</li>   <li>`slideUp` - slow slide (pan) up</li>   <li>`slideDown` - slow slide (pan) down</li> </ul> The motion effect speed can also be controlled by appending `Fast` or `Slow` to the effect, e.g. `zoomInFast` or `slideRightSlow`.. [optional]  # noqa: E501
             filter (str): A filter effect to apply to the Clip. <ul>   <li>`none` - no filter applied</li>   <li>`blur` - blur the scene</li>   <li>`boost` - boost contrast and saturation</li>   <li>`contrast` - increase contrast</li>   <li>`darken` - darken the scene</li>   <li>`greyscale` - remove colour</li>   <li>`lighten` - lighten the scene</li>   <li>`muted` - reduce saturation and contrast</li>   <li>`negative` - negative colors</li> </ul>. [optional]  # noqa: E501
             filters ([Filter]): A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it.. [optional]  # noqa: E501
+            blend_mode (str): **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul>   <li>`normal` <b>(default)</b> - cover what is below</li>   <li>`multiply` - darken, so white disappears</li>   <li>`screen` - lighten, so black disappears</li>   <li>`overlay` - multiply the dark areas and screen the light areas</li>   <li>`darken` - keep the darker color</li>   <li>`lighten` - keep the lighter color</li>   <li>`color-dodge` - brighten what is below to reflect the Clip</li>   <li>`color-burn` - darken what is below to reflect the Clip</li>   <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li>   <li>`soft-light` - a softer `hard-light`</li>   <li>`difference` - subtract the darker color from the lighter one</li>   <li>`exclusion` - like `difference` with less contrast</li>   <li>`plus-lighter` - add the colors together</li> </ul>. [optional]  # noqa: E501
             opacity (bool, date, datetime, dict, float, int, list, str, none_type): Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation.. [optional]  # noqa: E501
             transform (Transformation): [optional]  # noqa: E501
             alias (str): A unique identifier for this clip that can be used to reference it from other clips using the `alias://` protocol in asset sources. This is useful for features like auto-captioning where a caption asset needs to reference the audio from another clip.. [optional]  # noqa: E501
