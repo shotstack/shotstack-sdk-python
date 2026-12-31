@@ -34,6 +34,7 @@ def lazy_import():
     from shotstack_sdk.model.blur_filter import BlurFilter
     from shotstack_sdk.model.brightness_filter import BrightnessFilter
     from shotstack_sdk.model.contrast_filter import ContrastFilter
+    from shotstack_sdk.model.effect_filter import EffectFilter
     from shotstack_sdk.model.grade_filter import GradeFilter
     from shotstack_sdk.model.hue_filter import HueFilter
     from shotstack_sdk.model.negative_filter import NegativeFilter
@@ -42,9 +43,11 @@ def lazy_import():
     from shotstack_sdk.model.saturation_filter import SaturationFilter
     from shotstack_sdk.model.sharpen_filter import SharpenFilter
     from shotstack_sdk.model.tween import Tween
+    from shotstack_sdk.model.vignette_filter import VignetteFilter
     globals()['BlurFilter'] = BlurFilter
     globals()['BrightnessFilter'] = BrightnessFilter
     globals()['ContrastFilter'] = ContrastFilter
+    globals()['EffectFilter'] = EffectFilter
     globals()['GradeFilter'] = GradeFilter
     globals()['HueFilter'] = HueFilter
     globals()['NegativeFilter'] = NegativeFilter
@@ -53,6 +56,7 @@ def lazy_import():
     globals()['SaturationFilter'] = SaturationFilter
     globals()['SharpenFilter'] = SharpenFilter
     globals()['Tween'] = Tween
+    globals()['VignetteFilter'] = VignetteFilter
 
 
 class Filter(ModelComposed):
@@ -81,7 +85,12 @@ class Filter(ModelComposed):
 
     allowed_values = {
         ('type',): {
-            'NEGATIVE': "negative",
+            'DUSK': "dusk",
+            'FADED': "faded",
+            'MONO': "mono",
+            'NOIR': "noir",
+            'SEPIA': "sepia",
+            'SILVER': "silver",
         },
     }
 
@@ -124,6 +133,7 @@ class Filter(ModelComposed):
             'BlurFilter': BlurFilter,
             'BrightnessFilter': BrightnessFilter,
             'ContrastFilter': ContrastFilter,
+            'EffectFilter': EffectFilter,
             'GradeFilter': GradeFilter,
             'HueFilter': HueFilter,
             'NegativeFilter': NegativeFilter,
@@ -131,16 +141,24 @@ class Filter(ModelComposed):
             'RgbSplitFilter': RgbSplitFilter,
             'SaturationFilter': SaturationFilter,
             'SharpenFilter': SharpenFilter,
+            'VignetteFilter': VignetteFilter,
             'blur': BlurFilter,
             'brightness': BrightnessFilter,
             'contrast': ContrastFilter,
+            'dusk': EffectFilter,
+            'faded': EffectFilter,
             'grade': GradeFilter,
             'hue': HueFilter,
+            'mono': EffectFilter,
             'negative': NegativeFilter,
+            'noir': EffectFilter,
             'pixelate': PixelateFilter,
             'rgbSplit': RgbSplitFilter,
             'saturation': SaturationFilter,
+            'sepia': EffectFilter,
             'sharpen': SharpenFilter,
+            'silver': EffectFilter,
+            'vignette': VignetteFilter,
         }
         if not val:
             return None
@@ -169,7 +187,7 @@ class Filter(ModelComposed):
         """Filter - a model defined in OpenAPI
 
         Keyword Args:
-            type (str): The filter type - set to `negative`.. defaults to "negative", must be one of ["negative", ]  # noqa: E501
+            type (str): The look to apply. <ul>   <li>`dusk` - muted color with plum shadows</li>   <li>`faded` - washed-out color with deep blacks</li>   <li>`mono` - neutral black and white</li>   <li>`noir` - black and white with strong contrast</li>   <li>`sepia` - warm, brown-toned black and white</li>   <li>`silver` - soft black and white with gray in place of black</li> </ul>
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -200,7 +218,7 @@ class Filter(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            value (bool, date, datetime, dict, float, int, list, str, none_type): Sets the strength of the pixelation. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
+            value (bool, date, datetime, dict, float, int, list, str, none_type): Sets the strength of the vignette. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             exposure (bool, date, datetime, dict, float, int, list, str, none_type): Sets the exposure of the clip in stops. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             temperature (bool, date, datetime, dict, float, int, list, str, none_type): Sets the white balance of the clip. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             tint (bool, date, datetime, dict, float, int, list, str, none_type): Sets the tint of the clip between green and magenta. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
@@ -212,7 +230,6 @@ class Filter(ModelComposed):
             radius (bool, date, datetime, dict, float, int, list, str, none_type): Sets the sharpening radius in pixels for a 720p frame. It scales with the frame height. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', "negative")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -280,7 +297,7 @@ class Filter(ModelComposed):
         """Filter - a model defined in OpenAPI
 
         Keyword Args:
-            type (str): The filter type - set to `negative`.. defaults to "negative", must be one of ["negative", ]  # noqa: E501
+            type (str): The look to apply. <ul>   <li>`dusk` - muted color with plum shadows</li>   <li>`faded` - washed-out color with deep blacks</li>   <li>`mono` - neutral black and white</li>   <li>`noir` - black and white with strong contrast</li>   <li>`sepia` - warm, brown-toned black and white</li>   <li>`silver` - soft black and white with gray in place of black</li> </ul>
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
                                 raised if the wrong type is input.
@@ -311,7 +328,7 @@ class Filter(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            value (bool, date, datetime, dict, float, int, list, str, none_type): Sets the strength of the pixelation. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
+            value (bool, date, datetime, dict, float, int, list, str, none_type): Sets the strength of the vignette. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             exposure (bool, date, datetime, dict, float, int, list, str, none_type): Sets the exposure of the clip in stops. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             temperature (bool, date, datetime, dict, float, int, list, str, none_type): Sets the white balance of the clip. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
             tint (bool, date, datetime, dict, float, int, list, str, none_type): Sets the tint of the clip between green and magenta. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
@@ -323,7 +340,6 @@ class Filter(ModelComposed):
             radius (bool, date, datetime, dict, float, int, list, str, none_type): Sets the sharpening radius in pixels for a 720p frame. It scales with the frame height. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time.. [optional]  # noqa: E501
         """
 
-        type = kwargs.get('type', "negative")
         _check_type = kwargs.pop('_check_type', True)
         _spec_property_naming = kwargs.pop('_spec_property_naming', False)
         _path_to_item = kwargs.pop('_path_to_item', ())
@@ -392,6 +408,7 @@ class Filter(ModelComposed):
               BlurFilter,
               BrightnessFilter,
               ContrastFilter,
+              EffectFilter,
               GradeFilter,
               HueFilter,
               NegativeFilter,
@@ -399,5 +416,6 @@ class Filter(ModelComposed):
               RgbSplitFilter,
               SaturationFilter,
               SharpenFilter,
+              VignetteFilter,
           ],
         }

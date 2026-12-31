@@ -9,6 +9,7 @@
 # import sys
 # sys.setrecursionlimit(n)
 
+from shotstack_sdk.model.adjustment_asset import AdjustmentAsset
 from shotstack_sdk.model.asset import Asset
 from shotstack_sdk.model.asset_render_response import AssetRenderResponse
 from shotstack_sdk.model.asset_response import AssetResponse
@@ -35,6 +36,7 @@ from shotstack_sdk.model.dolby_enhancement import DolbyEnhancement
 from shotstack_sdk.model.dolby_enhancement_options import DolbyEnhancementOptions
 from shotstack_sdk.model.duck import Duck
 from shotstack_sdk.model.edit import Edit
+from shotstack_sdk.model.effect_filter import EffectFilter
 from shotstack_sdk.model.enhancements import Enhancements
 from shotstack_sdk.model.filter import Filter
 from shotstack_sdk.model.flip_transformation import FlipTransformation
@@ -156,6 +158,7 @@ from shotstack_sdk.model.upload_response import UploadResponse
 from shotstack_sdk.model.upload_response_attributes import UploadResponseAttributes
 from shotstack_sdk.model.upload_response_data import UploadResponseData
 from shotstack_sdk.model.video_asset import VideoAsset
+from shotstack_sdk.model.vignette_filter import VignetteFilter
 from shotstack_sdk.model.vimeo_destination import VimeoDestination
 from shotstack_sdk.model.vimeo_destination_options import VimeoDestinationOptions
 from shotstack_sdk.model.vimeo_destination_privacy_options import VimeoDestinationPrivacyOptions

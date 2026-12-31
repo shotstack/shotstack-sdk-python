@@ -11,7 +11,7 @@
 """
 
 
-__version__ = "1.29.0"
+__version__ = "1.30.0"
 
 # import ApiClient
 from shotstack_sdk.api_client import ApiClient
